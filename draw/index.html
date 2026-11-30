@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Learn to draw one line at a time with a pencil that looks like real graphite.">
+<meta name="theme-color" content="#e6eaed">
+<title>Line by Line</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one screen. A square sheet of paper on a desk; the teacher's note sits beside it (below it on a phone). */
+:root{
+  --bg:#e6eaed; --panel:#fdfdfc; --fg:#1c2126; --muted:#5a646e; --line:#cdd4da; --accent:#1c6ea6; --accent-fg:#ffffff;
+  --ok:#2c8a57; --chip:#eef1f3;
+  --paper:#f8f8f4; --guide:#2f97d8; --graphite:#2a2c30; /* the sheet stays paper-white in both themes */
+  --display:"Bricolage Grotesque","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14171a; --panel:#1d2125; --fg:#e7eaed; --muted:#98a2ab; --line:#2f363c; --accent:#74bdea; --accent-fg:#0d1418; --ok:#5fc48d; --chip:#262b30; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#14171a; --panel:#1d2125; --fg:#e7eaed; --muted:#98a2ab; --line:#2f363c; --accent:#74bdea; --accent-fg:#0d1418; --ok:#5fc48d; --chip:#262b30; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px 14px;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.name{font:700 22px/1 var(--display);letter-spacing:-.02em}
+.name span{color:var(--muted);font-weight:500}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn[disabled]{opacity:.45;cursor:default}
+.work{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
+.desk{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.sheet{position:relative;background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 34px -14px rgba(0,0,0,.45);border-radius:3px;touch-action:none;overflow:hidden}
+.sheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#draw{cursor:crosshair;touch-action:none}
+.note{min-width:0;display:flex;flex-direction:column;gap:14px;overflow:auto;padding-bottom:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.eyebrow{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ticks{display:flex;gap:3px;margin:10px 0 14px}
+.ticks i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.ticks i.done{background:var(--ok)}.ticks i.now{background:var(--accent)}
+h2{font:700 24px/1.12 var(--display);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.tip{margin:0;color:var(--muted)}
+.say{min-height:22px;margin:10px 0 0;font-weight:600;color:var(--ok)}
+.say.warn{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tool{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:6px 0;width:52px;text-align:center;font-weight:600;font-size:13px;line-height:1.2}
+.tool small{display:block;font-weight:400;font-size:10.5px;color:var(--muted)}
+.tool[aria-pressed="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+.tool[aria-pressed="true"] small{color:inherit;opacity:.7}
+.label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--muted)}
+.veil{position:fixed;inset:0;z-index:20;background:rgba(10,14,18,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;
+  padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.list{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.list header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.list h3{font:700 22px/1 var(--display);margin:0}
+.lesson{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 4px}
+.lesson:hover{background:var(--chip)}
+.lesson b{font-weight:600}.lesson span{color:var(--muted);font-size:13px}
+.lesson .n{font:700 15px var(--display);color:var(--muted);font-variant-numeric:tabular-nums}
+.lesson .st{font-size:12px;font-weight:600;color:var(--ok)}
+.lesson[aria-current="true"] b{color:var(--accent)}
+@media (max-width:820px){
+  html,body{height:auto;min-height:100%}
+  .work{display:flex;flex-direction:column;gap:12px}
+  .desk{display:block;flex:none}
+  .work{flex:none}
+  .note{overflow:visible}
+  h2{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head><body>
+
+<div class="top">
+  <div class="name">Line by Line <span id="lessonName"></span></div>
+  <button class="btn" id="openList" type="button">Lessons</button>
+</div>
+<div class="work">
+  <div class="desk" id="desk">
+    <div class="sheet" id="sheet">
+      <canvas id="guide" aria-hidden="true"></canvas>
+      <canvas id="draw" aria-label="Drawing paper"></canvas>
+    </div>
+  </div>
+  <div class="note">
+    <div class="card">
+      <div class="eyebrow"><span id="eyL"></span><span id="eyR"></span></div>
+      <div class="ticks" id="ticks"></div>
+      <h2 id="stepTitle"></h2>
+      <p class="tip" id="stepTip"></p>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="row" id="stepBtns">
+        <button class="btn" id="watch" type="button">Watch again</button>
+        <button class="btn" id="skip" type="button">Skip line</button>
+        <button class="btn" id="peek" type="button" hidden>Peek</button>
+      </div>
+      <div class="row" id="doneBtns" hidden>
+        <button class="btn primary" id="next" type="button">Next lesson</button>
+        <button class="btn" id="memory" type="button">Again, from memory</button>
+      </div>
+    </div>
+    <div class="card">
+      <p class="label">Pencil</p>
+      <div class="tools" id="tools">
+        <button class="tool" type="button" data-tool="2H" aria-pressed="false">2H<small>light</small></button>
+        <button class="tool" type="button" data-tool="HB" aria-pressed="true">HB<small>line</small></button>
+        <button class="tool" type="button" data-tool="2B" aria-pressed="false">2B<small>dark</small></button>
+        <button class="tool" type="button" data-tool="6B" aria-pressed="false">6B<small>shade</small></button>
+        <button class="tool" type="button" data-tool="eraser" aria-pressed="false">Rub<small>eraser</small></button>
+      </div>
+      <div class="row">
+        <button class="btn" id="undo" type="button">Undo</button>
+        <button class="btn" id="restart" type="button">Start over</button>
+      </div>
+      <label class="check" for="ghost"><input type="checkbox" id="ghost" checked> Show the whole drawing faintly</label>
+    </div>
+  </div>
+</div>
+<div class="veil" id="veil" hidden>
+  <div class="list" role="dialog" aria-label="Lessons">
+    <header><h3>Lessons</h3><button class="btn" id="closeList" type="button">Close</button></header>
+    <div id="lessons"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const TAU = Math.PI * 2, hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const $ = id => document.getElementById(id);
+
+/* ---------- geometry helpers: every guide is a dense polyline in a 1000 x 1000 sheet ---------- */
+function rs(pts, step = 6) {
+  const out = [pts[0]]; let prev = pts[0], acc = 0;
+  for (let i = 1; i < pts.length; i++) {
+    let a = prev; const b = pts[i]; let d = hyp(b[0] - a[0], b[1] - a[1]);
+    while (d > 0 && acc + d >= step) { const t = (step - acc) / d; a = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; out.push(a); d = hyp(b[0] - a[0], b[1] - a[1]); acc = 0; }
+    acc += d; prev = b;
+  }
+  const l = pts[pts.length - 1], o = out[out.length - 1];
+  if (hyp(l[0] - o[0], l[1] - o[1]) > 1) out.push(l);
+  return out;
+}
+const P = (...pts) => rs(pts);
+const L = (x1, y1, x2, y2) => rs([[x1, y1], [x2, y2]]);
+const bzAt = (a, b, c, d, t) => { const u = 1 - t; return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]; };
+const Bz = (a, b, c, d) => { const r = []; for (let i = 0; i <= 60; i++) r.push(bzAt(a, b, c, d, i / 60)); return rs(r); };
+const Qz = (a, c, b) => Bz(a, [a[0] + (c[0] - a[0]) * 2 / 3, a[1] + (c[1] - a[1]) * 2 / 3], [b[0] + (c[0] - b[0]) * 2 / 3, b[1] + (c[1] - b[1]) * 2 / 3], b);
+const El = (cx, cy, rx, ry, rot = 0, a0 = -Math.PI / 2, a1 = a0 + TAU) => { const r = [], n = 96, cr = Math.cos(rot), sr = Math.sin(rot);
+  for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n, x = rx * Math.cos(a), y = ry * Math.sin(a); r.push([cx + x * cr - y * sr, cy + x * sr + y * cr]); } return rs(r); };
+const S = (t, tip, paths, g) => ({ t, tip, g, paths: Array.isArray(paths[0][0]) ? paths : [paths] });
+
+/* ---------- lessons ---------- */
+const boxHatch = []; for (let x = 532; x <= 700; x += 28) boxHatch.push(L(x, 430 - 90 * (x - 500) / 220 + 16, x, 760 - 150 * (x - 500) / 220 - 16));
+const sphHatch = []; for (const s of [128, 156, 184, 212, 238]) { const U = Math.sqrt(250 * 250 - s * s) - 8, k = Math.SQRT1_2;
+  sphHatch.push(L(480 + (s + U) * k, 450 + (s - U) * k, 480 + (s - U) * k, 450 + (s + U) * k)); }
+const castHatch = []; for (const y of [712, 726, 740]) { const w = 225 * Math.sqrt(Math.max(0, 1 - ((y - 726) / 40) ** 2)) - 14; castHatch.push(L(600 - w, y, 600 + w, y)); }
+const rib = [[180, 850], [330, 720], [520, 450], [760, 220]], upE = [[300, 740], [240, 480], [480, 220], [760, 220]], loE = [[300, 740], [560, 760], [760, 520], [760, 220]];
+const veins = e => [.3, .42, .54, .66, .78].map(t => { const p = bzAt(...rib, t), q = bzAt(...e, Math.min(1, t + .1)); return L(p[0], p[1], p[0] + (q[0] - p[0]) * .85, p[1] + (q[1] - p[1]) * .85); });
+const lid = [[220, 520], [380, 330], [640, 340], [790, 500]];
+const lashes = [.18, .32, .46, .6, .74, .86].map((t, i) => { const p = bzAt(...lid, t); return Qz(p, [p[0] + (i - 2.5) * 6, p[1] - 34], [p[0] + (i - 2.5) * 16, p[1] - 58]); });
+const spiral = (() => { const r = []; for (let i = 0; i <= 90; i++) { const a = i / 90 * TAU * 3, q = 40 - 34 * i / 90; r.push([505 + q * Math.cos(a), 470 + q * Math.sin(a)]); } return rs(r, 5); })();
+
+const LESSONS = [
+  { id: 'lines', name: 'Straight lines', sub: 'Warm up the arm', steps: [
+    S('One line, left to right', 'Lock your wrist and move from the elbow. Look at where the line ends, not at the pencil.', L(200, 240, 800, 240)),
+    S('Again, a little faster', 'Speed makes a line straight. Slow lines wobble.', L(200, 340, 800, 340)),
+    S('Top to bottom', 'Pull the pencil toward you in one motion.', L(300, 450, 300, 850)),
+    S('One more down', 'Keep the same distance from the last one.', L(420, 450, 420, 850)),
+    S('A diagonal, going up', 'Turn the paper in your head: it is the same straight pull.', L(520, 850, 830, 470)),
+    S('Cross it', 'Start light, finish light. Let the pencil lift off at the end.', L(540, 470, 850, 850)) ] },
+  { id: 'curves', name: 'Curves', sub: 'Arcs and S shapes', steps: [
+    S('An arch', 'Swing from the elbow like a windshield wiper. One motion.', Qz([200, 300], [500, 90], [800, 300])),
+    S('A bowl', 'Same swing, upside down.', Qz([200, 400], [500, 610], [800, 400])),
+    S('An S curve', 'Two arcs joined without stopping. Do not slow down in the middle.', Bz([230, 640], [450, 480], [550, 860], [770, 700])),
+    S('A long wave', 'Keep the rhythm: down, up, out.', Bz([150, 850], [380, 730], [620, 970], [850, 850])) ] },
+  { id: 'ellipses', name: 'Circles and ellipses', sub: 'Round shapes in one go', steps: [
+    S('A circle', 'Hover over the paper and circle twice in the air, then let the pencil land. Going around twice is fine.', El(290, 290, 150, 150), '2H'),
+    S('Another circle', 'Close it where you started.', El(710, 290, 150, 150), '2H'),
+    S('A flat ellipse', 'A circle seen from the side. Keep both ends round, never pointed.', El(290, 720, 200, 85), '2H'),
+    S('A tilted ellipse', 'Same shape, leaning.', El(710, 720, 200, 80, -.5), '2H') ] },
+  { id: 'box', name: 'A box', sub: '9 lines and a shadow', steps: [
+    S('The nearest corner', 'Every box starts with the edge closest to you.', L(500, 430, 500, 760)),
+    S('Top edge, going left', 'It rises as it moves away.', L(500, 430, 240, 350)),
+    S('Bottom edge, going left', 'Steeper than the top one, so the two would meet far away.', L(500, 760, 240, 630)),
+    S('Close the left side', 'Straight down.', L(240, 350, 240, 630)),
+    S('Top edge, going right', 'Same idea on the other side.', L(500, 430, 720, 340)),
+    S('Bottom edge, going right', 'Aim at the same far point as the top edge.', L(500, 760, 720, 610)),
+    S('Close the right side', 'Straight down again.', L(720, 340, 720, 610)),
+    S('Back edge of the top', 'Parallel to the right top edge.', L(240, 350, 470, 285)),
+    S('Finish the top', 'Now it is a solid box.', L(720, 340, 470, 285)),
+    S('Shade the right side', 'Quick straight strokes, top to bottom, all the same weight.', boxHatch, '2B') ] },
+  { id: 'mug', name: 'A mug', sub: 'Ellipses that hold coffee', steps: [
+    S('The rim', 'A flat ellipse. Draw it lightly, you will go over it.', El(450, 300, 190, 60), '2H'),
+    S('Left side', 'Leaning in a little toward the bottom.', L(260, 300, 285, 700)),
+    S('Right side', 'Mirror of the left.', L(640, 300, 615, 700)),
+    S('The base', 'The front half of an ellipse, rounder than the rim.', El(450, 700, 165, 50, 0, Math.PI, 0)),
+    S('The coffee', 'A smaller curve inside the rim.', El(450, 318, 160, 40, 0, Math.PI, 0)),
+    S('Handle, outside', 'A big C that leaves the mug and comes back.', Bz([635, 380], [820, 360], [820, 640], [622, 610])),
+    S('Handle, inside', 'A smaller C inside the first.', Bz([632, 440], [740, 430], [740, 580], [626, 555])),
+    S('Steam', 'Two lazy S curves, very light.', [Bz([400, 235], [360, 185], [440, 150], [400, 95]), Bz([500, 235], [460, 185], [540, 150], [500, 95])], '2H') ] },
+  { id: 'sphere', name: 'A ball with light', sub: 'Your first shading', steps: [
+    S('The outline', 'One circle. Circle in the air first.', El(480, 450, 250, 250), '2H'),
+    S('Where the shadow starts', 'Light comes from the top left, so the dark side is bottom right. This curve is its edge.', Bz([303, 627], [470, 640], [650, 470], [657, 273]), '2H'),
+    S('Shade the dark side', 'Parallel strokes with the side of the pencil. Press the same on each.', sphHatch, '6B'),
+    S('The shadow on the table', 'A flat ellipse under the ball, leaning away from the light.', El(600, 726, 225, 40), 'HB'),
+    S('Fill the table shadow', 'Darkest right under the ball.', castHatch, '6B') ] },
+  { id: 'leaf', name: 'A leaf', sub: 'Curves that meet', steps: [
+    S('The stem and middle vein', 'One long, gentle curve. Everything else hangs from it.', Bz(...rib)),
+    S('Top edge', 'Start at the stem, swell out, come back to the tip.', Bz(...upE)),
+    S('Bottom edge', 'Fuller than the top. Meet the same tip.', Bz(...loE)),
+    S('Veins, top side', 'Short strokes that start on the middle vein and flick outward.', veins(upE), '2H'),
+    S('Veins, bottom side', 'Same flick, other side.', veins(loE), '2H') ] },
+  { id: 'bird', name: 'A small bird', sub: 'Simple shapes first', steps: [
+    S('The body', 'A tilted egg. Keep it light, it is only a guide.', El(470, 560, 210, 140, -.25), '2H'),
+    S('The head', 'A circle sitting on the high end of the egg.', El(690, 380, 85, 85), '2H'),
+    S('The beak', 'Out to a point and back.', P([768, 356], [865, 388], [766, 412]), 'HB'),
+    S('The chest', 'Join head and body with one soft curve.', Qz([722, 458], [705, 565], [640, 652]), 'HB'),
+    S('The wing', 'A teardrop lying on the body.', rs(Bz([370, 510], [520, 470], [620, 560], [560, 640]).concat(Bz([560, 640], [450, 640], [390, 580], [370, 510]))), 'HB'),
+    S('The tail', 'A wedge off the low end.', P([285, 585], [110, 600], [130, 670], [290, 640]), 'HB'),
+    S('Legs and feet', 'Two thin lines with a little hook.', [P([440, 695], [430, 800], [470, 815]), P([520, 692], [520, 800], [560, 815])], 'HB'),
+    S('The eye', 'A small dark dot. It brings the bird to life.', El(705, 365, 11, 11), '2B') ] },
+  { id: 'eye', name: 'An eye', sub: 'Lines with feeling', steps: [
+    S('Upper lid', 'A long arch, higher toward the nose side.', Bz(...lid)),
+    S('Lower lid', 'Flatter than the top. Meet both corners.', Bz([220, 520], [400, 640], [640, 640], [790, 500])),
+    S('The iris', 'A circle tucked under the upper lid, so the top is hidden.', El(505, 470, 112, 112, 0, -.96, Math.PI + .96)),
+    S('The pupil', 'A smaller circle in the center.', El(505, 470, 45, 45), '2B'),
+    S('Fill the pupil', 'Small tight circles with a soft pencil until it is dark.', spiral, '6B'),
+    S('The crease', 'A lighter arch above the lid, following it.', Bz([250, 455], [400, 280], [640, 290], [770, 430]), '2H'),
+    S('Lashes', 'Quick flicks that start on the lid and curve away. Press, then lift.', lashes, '2B') ] },
+  { id: 'free', name: 'Free page', sub: 'No guides', free: true, steps: [] }
+];
+LESSONS.forEach(l => l.steps.forEach(s => { s.flat = s.paths.flat(); s.len = s.paths.reduce((a, p) => a + (p.length - 1) * 6, 0); }));
+
+/* ---------- pencil engine ---------- */
+const GRADES = { '2H': { w: 2.6, a: .17, lift: .2 }, 'HB': { w: 3.8, a: .3, lift: .3 }, '2B': { w: 5.2, a: .34, lift: .4 }, '6B': { w: 11, a: .24, lift: .5 } };
+function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// paper tooth: the same grain under every stroke, so graphite builds up on the same bumps
+const GN = 256, grain = new Float32Array(GN * GN);
+(() => { const r = rng(7), raw = new Float32Array(GN * GN); for (let i = 0; i < raw.length; i++) raw[i] = r();
+  for (let y = 0; y < GN; y++) for (let x = 0; x < GN; x++) { const x1 = (x + 1) % GN, y1 = (y + 1) % GN;
+    grain[y * GN + x] = (raw[y * GN + x] * 2 + raw[y * GN + x1] + raw[y1 * GN + x]) / 4; } })();
+
+const sheet = $('sheet'), draw = $('draw'), guide = $('guide'), dctx = draw.getContext('2d'), gctx = guide.getContext('2d');
+const css = getComputedStyle(document.documentElement);
+const COL = { guide: css.getPropertyValue('--guide').trim() || '#2f97d8', graphite: css.getPropertyValue('--graphite').trim() || '#2a2c30', ok: '#2c8a57' };
+let K = 1; // device pixels per sheet unit
+
+function StrokeR(ctx, st) { this.ctx = ctx; this.st = st; this.rnd = rng(st.seed); this.a = null; this.m = null; this.g = GRADES[st.tool];
+  this.dot = Math.max(1, K * .9); ctx.fillStyle = COL.graphite; ctx.globalCompositeOperation = st.tool === 'eraser' ? 'destination-out' : 'source-over'; }
+StrokeR.prototype.feed = function (p) {
+  if (!this.a) { this.a = p; return; }
+  const a = this.a, mid = [(a[0] + p[0]) / 2, (a[1] + p[1]) / 2, (a[2] + p[2]) / 2];
+  this.seg(this.m || a, a, mid); this.m = mid; this.a = p;
+};
+StrokeR.prototype.end = function () {
+  if (this.a) { if (this.m) this.seg(this.m, this.a, this.a); else this.dab(this.a[0], this.a[1], this.a[2]); }
+  this.ctx.globalAlpha = 1; this.ctx.globalCompositeOperation = 'source-over';
+};
+StrokeR.prototype.seg = function (p0, c, p1) {
+  const len = (hyp(c[0] - p0[0], c[1] - p0[1]) + hyp(p1[0] - c[0], p1[1] - c[1])) * K;
+  const sp = this.g ? Math.max(.7, this.g.w * K * .2) : 3 * K, n = Math.max(1, Math.ceil(len / sp));
+  for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t;
+    this.dab(u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1], p0[2] + (p1[2] - p0[2]) * t); }
+};
+StrokeR.prototype.dab = function (x, y, p) {
+  const ctx = this.ctx, X = x * K, Y = y * K;
+  if (!this.g) { ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(X, Y, 16 * K, 0, TAU); ctx.fill(); return; }
+  const g = this.g, r = Math.max(.6, g.w * K * (.5 + .6 * p) / 2), rnd = this.rnd, d = this.dot, n = Math.ceil(r * r * .8) + 2;
+  for (let i = 0; i < n; i++) {
+    const ang = rnd() * TAU, rad = r * Math.pow(rnd(), .75), px = X + Math.cos(ang) * rad, py = Y + Math.sin(ang) * rad;
+    const tooth = Math.min(1, grain[((py | 0) & 255) * GN + ((px | 0) & 255)] + p * g.lift);
+    ctx.globalAlpha = g.a * (.35 + .75 * p) * (tooth * tooth) * (.5 + rnd() * .7);
+    ctx.fillRect(px - d / 2, py - d / 2, d, d);
+  }
+};
+
+/* ---------- state ---------- */
+let li = 0, si = 0, strokes = [], tool = 'HB', ghost = true, mem = false, peekUntil = 0, demoAt = 0, flashAt = 0, done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem('lbl.done') || '[]')); li = clamp(Number(localStorage.getItem('lbl.lesson')) || 0, 0, LESSONS.length - 1); } catch (e) {}
+const save = () => { try { localStorage.setItem('lbl.done', JSON.stringify([...done])); localStorage.setItem('lbl.lesson', String(li)); } catch (e) {} };
+const lesson = () => LESSONS[li], step = () => lesson().steps[si];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function redraw() { dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, draw.width, draw.height);
+  for (const st of strokes) { const r = new StrokeR(dctx, st); for (const p of st.pts) r.feed(p); r.end(); } }
+
+function fit() {
+  const desk = $('desk'), narrow = matchMedia('(max-width:820px)').matches;
+  const side = Math.floor(narrow ? desk.clientWidth : Math.min(desk.clientWidth, desk.clientHeight));
+  if (side < 50) return;
+  sheet.style.width = sheet.style.height = side + 'px';
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5), px = Math.round(side * dpr);
+  if (draw.width !== px) { draw.width = draw.height = guide.width = guide.height = px; K = px / 1000; redraw(); }
+  paint();
+}
+
+/* ---------- guides ---------- */
+function trace(ctx, path, upto) { const n = Math.max(2, Math.ceil(path.length * upto)); ctx.beginPath(); ctx.moveTo(path[0][0], path[0][1]); for (let i = 1; i < n; i++) ctx.lineTo(path[i][0], path[i][1]); ctx.stroke(); }
+function paint(now = performance.now()) {
+  const ctx = gctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, guide.width, guide.height); ctx.setTransform(K, 0, 0, K, 0, 0);
+  ctx.lineCap = ctx.lineJoin = 'round';
+  const l = lesson(), s = step(); let busy = false;
+  const hide = mem && now > peekUntil;
+  if (!hide && ghost && si < l.steps.length) { ctx.strokeStyle = COL.guide; ctx.globalAlpha = .13; ctx.lineWidth = 2.2; l.steps.forEach((o, i) => { if (i !== si) o.paths.forEach(p => trace(ctx, p, 1)); }); }
+  if (s && !hide) {
+    const flashing = flashAt && now - flashAt < 420; if (flashing) busy = true;
+    ctx.strokeStyle = ctx.fillStyle = flashing ? COL.ok : COL.guide;
+    const dur = clamp(s.len * 1.5, 550, 1900); let prog = still || !demoAt ? 1 : clamp((now - demoAt) / dur, 0, 1); if (prog < 1) busy = true;
+    const e = prog < .5 ? 2 * prog * prog : 1 - Math.pow(-2 * prog + 2, 2) / 2; // ease in and out, like a hand
+    ctx.globalAlpha = flashing ? .85 : .3; ctx.lineWidth = 3; ctx.setLineDash([2, 9]); s.paths.forEach(p => trace(ctx, p, 1)); ctx.setLineDash([]);
+    if (!flashing) {
+      let left = e * s.flat.length; ctx.globalAlpha = .75; ctx.lineWidth = 3.4; let tip = null;
+      for (const p of s.paths) { if (left <= 0) break; const f = Math.min(1, left / p.length); trace(ctx, p, f); tip = p[Math.min(p.length - 1, Math.max(1, Math.ceil(p.length * f)) - 1)]; left -= p.length; }
+      if (prog < 1 && tip) { ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(tip[0], tip[1], 8, 0, TAU); ctx.fill(); }
+      if (prog >= 1) for (const p of s.paths) { // where to start, and which way to go
+        ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(p[0][0], p[0][1], 7, 0, TAU); ctx.fill();
+        const closed = hyp(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < 14, i = closed ? Math.min(p.length - 1, Math.max(2, Math.round(p.length * .14))) : p.length - 1;
+        if (p.length > 6) { const a = p[i], b = p[Math.max(0, i - 3)], ang = Math.atan2(a[1] - b[1], a[0] - b[0]);
+          ctx.beginPath(); ctx.moveTo(a[0] + Math.cos(ang) * 6, a[1] + Math.sin(ang) * 6); ctx.lineTo(a[0] - Math.cos(ang - .5) * 20, a[1] - Math.sin(ang - .5) * 20); ctx.lineTo(a[0] - Math.cos(ang + .5) * 20, a[1] - Math.sin(ang + .5) * 20); ctx.closePath(); ctx.fill(); }
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+  if (mem && now <= peekUntil) busy = true;
+  if (busy) requestAnimationFrame(paint);
+}
+
+/* ---------- the teacher's note ---------- */
+function say(text, warn) { const el = $('say'); el.textContent = text || ''; el.classList.toggle('warn', !!warn); }
+function setTool(t) { tool = t; document.querySelectorAll('.tool').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === t))); }
+function note() {
+  const l = lesson(), s = step(), n = l.steps.length, finished = !l.free && si >= n;
+  $('lessonName').textContent = '· ' + l.name;
+  $('eyL').textContent = l.free ? 'Free page' : `Lesson ${li + 1} of ${LESSONS.length - 1}`;
+  $('eyR').textContent = l.free ? '' : finished ? `${n} of ${n} lines` : `Line ${si + 1} of ${n}`;
+  $('ticks').innerHTML = l.steps.map((_, i) => `<i class="${i < si ? 'done' : i === si ? 'now' : ''}"></i>`).join('');
+  $('stepBtns').hidden = l.free || finished; $('doneBtns').hidden = !finished; $('peek').hidden = !mem; $('watch').hidden = mem;
+  if (l.free) { $('stepTitle').textContent = 'Draw anything'; $('stepTip').textContent = 'No guides here. Use what your arm has learned: light lines first, darker ones on top.'; }
+  else if (finished) { $('stepTitle').textContent = mem ? 'Drawn from memory' : `${l.name}: done`; $('stepTip').textContent = `That is your drawing, with the guides taken away. ${n} lines, one at a time.`; }
+  else { $('stepTitle').textContent = s.t; $('stepTip').textContent = (s.g ? `${s.g} pencil. ` : '') + s.tip; }
+}
+function enter(first) { const s = step(); if (s) { setTool(s.g || 'HB'); demoAt = mem ? 0 : performance.now(); } flashAt = 0; if (!first) say(''); note(); paint(); }
+function open(i, memory) { li = i; si = 0; strokes = []; mem = !!memory; peekUntil = 0; say(''); save(); redraw(); enter(true); if (lesson().free) setTool('HB'); }
+function advance(msg) { si++; if (si >= lesson().steps.length) { done.add(lesson().id); save(); } enter(true); say(msg || ''); }
+
+function judge() {
+  const s = step(); if (!s) return;
+  const mine = strokes.filter(o => o.step === si && o.tool !== 'eraser'); if (!mine.length) return;
+  const pts = mine.flatMap(o => o.pts), tol = 42 * 42; let hit = 0;
+  for (const g of s.flat) { for (const p of pts) { const dx = p[0] - g[0], dy = p[1] - g[1]; if (dx * dx + dy * dy < tol) { hit++; break; } } }
+  const cover = hit / s.flat.length, last = mine[mine.length - 1].pts; let sum = 0, on = 0;
+  for (const p of last) { let m = 1e9; for (const g of s.flat) { const dx = p[0] - g[0], dy = p[1] - g[1], d = dx * dx + dy * dy; if (d < m) m = d; } m = Math.sqrt(m); sum += m; if (m < 55) on++; }
+  const off = sum / last.length;
+  if (cover >= .8) {
+    const how = off < 9 ? 'Right on the line.' : off < 20 ? 'Good line.' : 'That counts. Keep it loose.';
+    const count = s.paths.length > 1 ? '' : mine.length === 1 ? ' One stroke.' : ` ${mine.length} strokes. Try it in one next time.`;
+    flashAt = performance.now(); paint(); const at = si, lessonAt = li; setTimeout(() => { if (si === at && li === lessonAt) advance(how + count); }, 430);
+  } else if (on / last.length < .5) say('That one wandered away from the blue line. Undo it, or keep going.', true);
+  else say(cover < .45 ? 'Keep going along the blue line.' : 'Almost. Cover the rest of the blue line.', true);
+}
+
+/* ---------- pointer input: smoothed, with pressure from the pen or from speed ---------- */
+let live = null;
+function point(ev, force) {
+  const r = live.rect, rx = (ev.clientX - r.left) / r.width * 1000, ry = (ev.clientY - r.top) / r.height * 1000, k = force ? .7 : live.pen ? .7 : .5;
+  if (!live.st.pts.length) { live.sx = rx; live.sy = ry; } else { live.sx += (rx - live.sx) * k; live.sy += (ry - live.sy) * k; }
+  const last = live.st.pts[live.st.pts.length - 1];
+  if (last) { const d = hyp(live.sx - last[0], live.sy - last[1]); if (d < 1.4 && !force) return; const dt = Math.max(1, ev.timeStamp - live.t); live.v = live.v * .6 + (d / dt) * .4; live.len += d; }
+  live.t = ev.timeStamp; let p;
+  if (live.pen && ev.pressure > 0) p = clamp(Math.pow(ev.pressure, .7), .12, 1);
+  else { live.ps += (clamp(1.05 - live.v / 2.6, .38, 1) - live.ps) * .3; p = live.ps * Math.min(1, .45 + live.len / 40); }
+  const pt = [Math.round(live.sx * 10) / 10, Math.round(live.sy * 10) / 10, Math.round(p * 100) / 100];
+  live.st.pts.push(pt); live.r.feed(pt);
+}
+draw.addEventListener('pointerdown', ev => {
+  if (live || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+  ev.preventDefault(); try { draw.setPointerCapture(ev.pointerId); } catch (e) {}
+  if (demoAt && performance.now() - demoAt < 3000) demoAt = 1; // drawing ends the demonstration
+  const st = { tool, seed: (Math.random() * 1e9) | 0, step: si, pts: [] };
+  dctx.setTransform(1, 0, 0, 1, 0, 0);
+  live = { id: ev.pointerId, st, r: new StrokeR(dctx, st), rect: draw.getBoundingClientRect(), pen: ev.pointerType === 'pen', v: 0, len: 0, ps: .7, t: ev.timeStamp, sx: 0, sy: 0 };
+  point(ev, true);
+});
+draw.addEventListener('pointermove', ev => {
+  if (!live || ev.pointerId !== live.id) return;
+  const list = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; (list.length ? list : [ev]).forEach(e => point(e));
+});
+function finish(ev) {
+  if (!live || ev.pointerId !== live.id) return;
+  const l = live, pts = l.st.pts;
+  if (ev.type === 'pointerup') { point(ev, true); point(ev, true); }
+  if (!l.pen && l.st.tool !== 'eraser' && pts.length > 3 && l.v > .25) { // let the line lift off the paper
+    const a = pts[pts.length - 4], b = pts[pts.length - 1], d = hyp(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d, len = Math.min(42, l.v * 22);
+    [[.34, .6], [.67, .32], [1, .1]].forEach(([f, q]) => { const pt = [b[0] + ux * len * f, b[1] + uy * len * f, Math.round(b[2] * q * 100) / 100]; pts.push(pt); l.r.feed(pt); });
+  }
+  l.r.end(); live = null; strokes.push(l.st);
+  if (l.st.tool !== 'eraser' && !lesson().free) judge();
+}
+draw.addEventListener('pointerup', finish); draw.addEventListener('pointercancel', finish);
+draw.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- controls ---------- */
+function undo() { if (live || !strokes.length) return; const st = strokes.pop(); redraw(); if (!lesson().free && st.step !== si) { si = st.step; enter(); } else say(''); }
+$('undo').onclick = undo;
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); } if (e.key === 'Escape') $('veil').hidden = true; });
+$('restart').onclick = () => open(li, mem);
+$('watch').onclick = () => { demoAt = performance.now(); paint(); };
+$('peek').onclick = () => { peekUntil = performance.now() + 1500; demoAt = 0; paint(); setTimeout(paint, 1560); };
+$('skip').onclick = () => advance('');
+$('next').onclick = () => open(Math.min(li + 1, LESSONS.length - 1));
+$('memory').onclick = () => open(li, true);
+$('ghost').onchange = e => { ghost = e.target.checked; paint(); };
+$('tools').onclick = e => { const b = e.target.closest('.tool'); if (b) setTool(b.dataset.tool); };
+function list() { $('lessons').innerHTML = LESSONS.map((l, i) => `<button class="lesson" type="button" data-i="${i}" aria-current="${i === li}"><span class="n">${l.free ? '' : i + 1}</span><span><b>${l.name}</b><br><span>${l.sub}${l.free ? '' : ' · ' + l.steps.length + ' lines'}</span></span><span class="st">${done.has(l.id) ? 'Done' : ''}</span></button>`).join(''); }
+$('openList').onclick = () => { list(); $('veil').hidden = false; };
+$('closeList').onclick = () => { $('veil').hidden = true; };
+$('veil').onclick = e => { if (e.target === $('veil')) $('veil').hidden = true; };
+$('lessons').onclick = e => { const b = e.target.closest('.lesson'); if (b) { $('veil').hidden = true; open(Number(b.dataset.i)); } };
+
+new ResizeObserver(fit).observe($('desk')); addEventListener('resize', fit);
+fit(); open(li);
+})();
+</script>
+</body></html>
