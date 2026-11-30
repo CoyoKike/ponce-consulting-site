@@ -177,10 +177,10 @@
       map.addLayer({ id: 't-sel-flat', type: 'fill', source: 'tracts', filter: ['in', ['get', 'id'], ['literal', []]], paint: { 'fill-opacity': .95, 'fill-outline-color': 'rgba(255,253,249,.7)' } });
       map.addLayer({ id: 't-sel-3d', type: 'fill-extrusion', source: 'tracts', filter: ['in', ['get', 'id'], ['literal', []]], paint: { 'fill-extrusion-opacity': .96, 'fill-extrusion-vertical-gradient': true } });
       map.addLayer({ id: 'd-sel-fill', type: 'fill', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'fill-color': '#a63f22', 'fill-opacity': .06 } });
-      map.addLayer({ id: 'd-sel-glow', type: 'line', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#a63f22', 'line-width': 22, 'line-opacity': .25, 'line-blur': 10 } });
-      map.addLayer({ id: 'd-sel-casing', type: 'line', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#fffdf9', 'line-width': 10 } });
+      map.addLayer({ id: 'd-sel-glow', type: 'line', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#a63f22', 'line-width': 14, 'line-opacity': .12, 'line-blur': 10 } });
+      map.addLayer({ id: 'd-sel-casing', type: 'line', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#fffdf9', 'line-width': 0, 'line-opacity': 0 } });
       map.addLayer({ id: 'd-line', type: 'line', source: 'dists', paint: { 'line-color': '#14322a', 'line-width': 1.4, 'line-opacity': .75 } });
-      map.addLayer({ id: 'd-sel', type: 'line', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#14322a', 'line-width': 5 } });
+      map.addLayer({ id: 'd-sel', type: 'line', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#14322a', 'line-width': 1.6, 'line-opacity': .8 } });
       map.addLayer({ id: 'd-label', type: 'symbol', source: 'dists', layout: { 'text-field': ['get', 'label'], 'text-size': 12, 'text-font': ['Noto Sans Bold'], 'text-max-width': 8 }, paint: { 'text-color': '#14322a', 'text-halo-color': '#fffdf9', 'text-halo-width': 2 } });
       map.on('click', 'd-line', () => {});
       map.on('click', e => { const f = map.queryRenderedFeatures(e.point, { layers: ['d-sel-fill', 'd-line'] }); const hit = D.districts.filter(d => d.chamber === level).find(d => pointIn(e.lngLat, d)); if (hit) { select(hit.id, false); const b = $(`.aoff[data-id="${hit.id}"]`); if (b) b.scrollIntoView({ block: 'nearest' }); } });
