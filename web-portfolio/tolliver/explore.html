@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things to do, restaurants and places to stay | Visit Tolliver</title>
+<meta name="description" content="Attractions, restaurants and lodging in Tolliver County, North Carolina, with hours, prices and a map. Filter by town, category or free.">
+<link rel="canonical" href="https://ponceconsulting.org/web-portfolio/tolliver/explore.html">
+<meta property="og:title" content="Things to do, restaurants and places to stay | Visit Tolliver">
+<meta property="og:description" content="Attractions, restaurants and lodging in Tolliver County, North Carolina, with hours, prices and a map. Filter by town, category or free.">
+<meta property="og:image" content="https://ponceconsulting.org/web-portfolio/_img/tolliver.jpg">
+<meta name="theme-color" content="#1f3a2c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v=202612021151">
+<link rel="stylesheet" href="css/site.css?v=202612021151">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#org",
+ "name": "Visit Tolliver",
+ "url": "https://ponceconsulting.org/web-portfolio/tolliver/",
+ "description": "Official visitor guide for Tolliver County, North Carolina (concept site)."
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "name": "Places to visit in Tolliver County, North Carolina",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Ash Ferry Lake Beach",
+    "description": "Sandy swimming area with a roped-off shallow zone, picnic shelters and restrooms. Lifeguards in summer.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/swim.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Ash Ferry",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": true
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Ash Ferry Paddle Co.",
+    "description": "Kayak, canoe and paddleboard rentals at the public dock. Single kayak $20 for two hours, life vests included.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/kayak.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Ash Ferry",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": false
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Ferry Point Fishing Pier",
+    "description": "Accessible 300-foot pier for bass, crappie and catfish. Bait shop at the parking lot. NC fishing license required for ages 16 and up.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/fishing.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Ash Ferry",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": true
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Calloway Berry Farm",
+    "description": "Pick-your-own strawberries in spring and a farm stand with jam, honey and cider the rest of the year. Buckets provided.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/strawberries.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Calloway",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": false
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 5,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Pruitt Family Sunflowers",
+    "description": "Ten acres of sunflowers in bloom for about three weeks each July. $8 per person, cut stems $1 each.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/sunflowers.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Calloway",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": false
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 6,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Calloway Children's Barnyard",
+    "description": "Goats, ponies and chickens children can feed, plus a hay maze in the fall. Strollers fit on every path.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/pony.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Calloway",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": false
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 7,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Old Mill Vineyard",
+    "description": "Family vineyard with tastings of six wines on the porch or in the rows. Food trucks on Saturdays.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/vineyard.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Calloway",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": false
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 8,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Merritt Saturday Market",
+    "description": "About 40 farmers, bakers and makers on the courthouse green. SNAP and EBT accepted at the market booth.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/market.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Merritt",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": true
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 9,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Merritt Main Street Historic District",
+    "description": "Six blocks of 1890s to 1920s storefronts with a printed walking-tour map at the visitor center. About 45 minutes.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/storefronts.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Merritt",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": true
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 10,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Sorrel Creek Trail",
+    "description": "4.2-mile out-and-back along the creek with two footbridges. Mostly flat. Dogs on leash welcome.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/hike.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Sorrel Creek",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": true
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 11,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Tolliver Rail Trail",
+    "description": "11 paved miles from downtown Merritt to Dunmore on the old rail bed. Bike rentals at both ends.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/bikes.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Dunmore",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": true
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 12,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Courthouse Green Bluegrass Nights",
+    "description": "Local string bands on the third Thursday of every month. Bring a chair. Indoors at the Merritt Theater from December to February.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/music.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Merritt",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": true
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 13,
+   "item": {
+    "@type": "TouristAttraction",
+    "name": "Dunmore Athletic Park",
+    "description": "Eight lighted diamonds, six soccer fields, concessions and a playground. Host site for 30 weekend tournaments a year.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/softball.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Dunmore",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    },
+    "isAccessibleForFree": true
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 14,
+   "item": {
+    "@type": "Restaurant",
+    "name": "Pine & Ember Barbecue",
+    "description": "Eastern-style chopped pork cooked over oak, plus brisket on weekends. Team trays for 10 to 40 people with a day's notice.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/bbq.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Dunmore",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 15,
+   "item": {
+    "@type": "Restaurant",
+    "name": "Hattie's Kitchen",
+    "description": "Breakfast and lunch on Main Street since 1962. Biscuits, French toast and a daily vegetable plate.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/breakfast.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Merritt",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 16,
+   "item": {
+    "@type": "Restaurant",
+    "name": "Courthouse Coffee",
+    "description": "Coffee, tea and pastries across from the courthouse green, with long tables and free Wi-Fi.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/cafe.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Merritt",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 17,
+   "item": {
+    "@type": "Restaurant",
+    "name": "Exit 150 Coffee House",
+    "description": "Drive-through and porch seating one minute off I-40. Breakfast sandwiches all day and clean restrooms.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/coffeehouse.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Merritt",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 18,
+   "item": {
+    "@type": "Restaurant",
+    "name": "Ferry Landing Grill",
+    "description": "Fried catfish, burgers and salads on a deck over the lake. Reservations for groups of 8 or more.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/dinner.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Ash Ferry",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 19,
+   "item": {
+    "@type": "Restaurant",
+    "name": "Mill Town Brewing",
+    "description": "Brewery in a 1910 cotton warehouse. Twelve taps, pizza from the wood oven, trivia on Tuesdays.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/taproom.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Merritt",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 20,
+   "item": {
+    "@type": "LodgingBusiness",
+    "name": "The Merritt Inn",
+    "description": "Seven rooms in an 1898 house two blocks from Main Street. Breakfast included, rocking-chair porch.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/inn.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Merritt",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 21,
+   "item": {
+    "@type": "LodgingBusiness",
+    "name": "Ash Ferry Lake Cabins",
+    "description": "Twelve one- and two-bedroom cabins with docks and kayaks. Two-night minimum on weekends.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/cabin.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Ash Ferry",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 22,
+   "item": {
+    "@type": "LodgingBusiness",
+    "name": "Ash Ferry Lodge",
+    "description": "24-room lodge on the east shore with a swimming dock and fire pits. Walk to Ferry Landing Grill.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/sunset.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Ash Ferry",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 23,
+   "item": {
+    "@type": "LodgingBusiness",
+    "name": "Dunmore Junction Hotel",
+    "description": "96 rooms at Exit 145 with free breakfast, an indoor pool and team rates. Five minutes from the athletic park.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/hotel.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Dunmore",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 24,
+   "item": {
+    "@type": "LodgingBusiness",
+    "name": "Sorrel Creek Campground",
+    "description": "48 tent and RV sites under the pines, hot showers and a camp store. On the Sorrel Creek Trail.",
+    "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/camp.webp",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Sorrel Creek",
+     "addressRegion": "NC",
+     "addressCountry": "US"
+    },
+    "containedInPlace": {
+     "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+    }
+   }
+  }
+ ]
+}</script>
+</head>
+<body data-page="do">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="index.html" aria-label="Visit Tolliver, home">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#1f3a2c"/><path d="M8 30c5-4 9-4 13 0s9 4 13 0 7-3 9-2v6c-2-1-5-1-9 2s-9 4-13 0-8-4-13 0Z" fill="#7fb3c7"/><path d="m11 26 8-11 5 6 4-4 9 9Z" fill="#e3a93c"/></svg>
+      <span class="brand__name">Visit <b>Tolliver</b></span>
+    </a>
+    <button type="button" class="menu__btn" aria-expanded="false" aria-controls="mainnav" data-menu-btn><span>Menu</span><span class="menu__bars" aria-hidden="true"><i></i><i></i></span></button>
+    <nav class="menu" id="mainnav" aria-label="Main"><ul class="nav"><li><a href="explore.html#do" aria-current="page">Things To Do</a></li><li><a href="explore.html#eat">Eat &amp; Drink</a></li><li><a href="explore.html#stay">Stay</a></li><li><a href="events.html">Events</a></li><li><a href="plan.html">Plan Your Trip</a></li></ul></nav>
+    <button type="button" class="tripbtn" data-trip-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span>My Trip</span><span class="tripbtn__n" data-trip-count>0</span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="pagehead pagehead--img">
+  <div class="pagehead__media"><img class="" src="assets/img/kayak-1280.webp" srcset="assets/img/kayak-1280.webp 1280w, assets/img/kayak.webp 2000w" sizes="100vw" alt="Woman smiling and paddling an orange kayak on a lake at sunset" decoding="async"></div>
+  <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Things to do, eat and stay</li></ol></nav>
+    <h1 class="h1">Things to do, places to eat and places to stay</h1>
+    <p class="lede">24 places across five towns. Filter by town, type or price, or switch to the map.</p>
+  </div>
+</section>
+<div class="filters" data-filters>
+  <div class="wrap filters__in">
+    <div class="seg" role="group" aria-label="Show">
+      <button type="button" aria-pressed="true" data-type-btn="all">All</button><button type="button" aria-pressed="false" data-type-btn="do">Things to do</button><button type="button" aria-pressed="false" data-type-btn="eat">Eat &amp; drink</button><button type="button" aria-pressed="false" data-type-btn="stay">Stay</button>
+    </div>
+    <label class="fld"><span>Town</span><select data-f-town><option value="">All towns</option><option value="merritt">Merritt</option><option value="ash-ferry">Ash Ferry</option><option value="calloway">Calloway</option><option value="dunmore">Dunmore</option><option value="sorrel-creek">Sorrel Creek</option></select></label>
+    <label class="fld"><span>Category</span><select data-f-cat><option value="">All categories</option><option value="Barbecue">Barbecue</option><option value="Bed &amp; breakfast">Bed &amp; breakfast</option><option value="Breakfast">Breakfast</option><option value="Brewery">Brewery</option><option value="Cabins">Cabins</option><option value="Camping">Camping</option><option value="Coffee">Coffee</option><option value="Dinner">Dinner</option><option value="Farms">Farms</option><option value="Food &amp; drink">Food &amp; drink</option><option value="History">History</option><option value="Hotel">Hotel</option><option value="Lake &amp; outdoors">Lake &amp; outdoors</option><option value="Lodge">Lodge</option><option value="Music">Music</option><option value="Shopping">Shopping</option><option value="Sports">Sports</option></select></label>
+    <label class="chk"><input type="checkbox" data-f-free> <span>Free only</span></label>
+    <div class="seg seg--view" role="group" aria-label="View"><button type="button" aria-pressed="true" data-view="list">List</button><button type="button" aria-pressed="false" data-view="map">Map</button></div>
+  </div>
+  <p class="wrap filters__count" data-count role="status" aria-live="polite">Showing all 24 places</p>
+</div>
+<div class="wrap explore">
+  <div class="explore__list" data-list-panel>
+  <section class="list" id="do" data-list="do" aria-labelledby="do-h"><h2 class="h3 list__h" id="do-h">Things to do <span class="list__n" data-list-n>13</span></h2><p class="list__p">Lake, farms, trails, history and music.</p><div class="cards"><article class="card" id="l-ash-ferry-beach" data-item data-type="do" data-town="ash-ferry" data-cat="Lake &amp; outdoors" data-free="true" data-x="790" data-y="228">
+  <a class="card__img" href="place-ash-ferry-beach.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/swim-1280.webp" srcset="assets/img/swim-1280.webp 1280w, assets/img/swim.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Child in a life vest laughing in lake water while an adult holds their hands" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#ash-ferry">Ash Ferry</a> <span aria-hidden="true">&middot;</span> Lake &amp; outdoors <span class="tag tag--free">Free</span></p>
+    <h3 class="card__t"><a href="place-ash-ferry-beach.html">Ash Ferry Lake Beach</a></h3>
+    <p>Sandy swimming area with a roped-off shallow zone, picnic shelters and restrooms. Lifeguards in summer.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Daily, sunrise to sunset. Lifeguards 05/29 to 09/06, 10 AM to 6 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-ash-ferry-beach.html#book">Get directions<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="ash-ferry-beach" aria-label="Show Ash Ferry Lake Beach on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="ash-ferry-beach" data-title="Ash Ferry Lake Beach" data-kind="do" data-town="Ash Ferry" data-href="place-ash-ferry-beach.html" data-img="swim" aria-pressed="false" aria-label="Save Ash Ferry Lake Beach to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-paddle-co" data-item data-type="do" data-town="ash-ferry" data-cat="Lake &amp; outdoors" data-free="false" data-x="760" data-y="180">
+  <a class="card__img" href="place-paddle-co.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/kayak-1280.webp" srcset="assets/img/kayak-1280.webp 1280w, assets/img/kayak.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Woman smiling and paddling an orange kayak on a lake at sunset" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#ash-ferry">Ash Ferry</a> <span aria-hidden="true">&middot;</span> Lake &amp; outdoors </p>
+    <h3 class="card__t"><a href="place-paddle-co.html">Ash Ferry Paddle Co.</a></h3>
+    <p>Kayak, canoe and paddleboard rentals at the public dock. Single kayak $20 for two hours, life vests included.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>April to October: Saturday and Sunday 9 AM to 6 PM. Weekdays by reservation.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-paddle-co.html#book">Reserve a boat<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="paddle-co" aria-label="Show Ash Ferry Paddle Co. on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="paddle-co" data-title="Ash Ferry Paddle Co." data-kind="do" data-town="Ash Ferry" data-href="place-paddle-co.html" data-img="kayak" aria-pressed="false" aria-label="Save Ash Ferry Paddle Co. to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-ferry-point-pier" data-item data-type="do" data-town="ash-ferry" data-cat="Lake &amp; outdoors" data-free="true" data-x="842" data-y="232">
+  <a class="card__img" href="place-ferry-point-pier.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/fishing-1280.webp" srcset="assets/img/fishing-1280.webp 1280w, assets/img/fishing.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Boy holding up a fish he caught on a lake dock" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#ash-ferry">Ash Ferry</a> <span aria-hidden="true">&middot;</span> Lake &amp; outdoors <span class="tag tag--free">Free</span></p>
+    <h3 class="card__t"><a href="place-ferry-point-pier.html">Ferry Point Fishing Pier</a></h3>
+    <p>Accessible 300-foot pier for bass, crappie and catfish. Bait shop at the parking lot. NC fishing license required for ages 16 and up.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Open 24 hours. Bait shop 6 AM to 7 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-ferry-point-pier.html#book">Get directions<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="ferry-point-pier" aria-label="Show Ferry Point Fishing Pier on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="ferry-point-pier" data-title="Ferry Point Fishing Pier" data-kind="do" data-town="Ash Ferry" data-href="place-ferry-point-pier.html" data-img="fishing" aria-pressed="false" aria-label="Save Ferry Point Fishing Pier to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-calloway-berry-farm" data-item data-type="do" data-town="calloway" data-cat="Farms" data-free="false" data-x="172" data-y="232">
+  <a class="card__img" href="place-calloway-berry-farm.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/strawberries-1280.webp" srcset="assets/img/strawberries-1280.webp 1280w, assets/img/strawberries.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Child in a strawberry field holding a bucket full of strawberries over their head" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#calloway">Calloway</a> <span aria-hidden="true">&middot;</span> Farms </p>
+    <h3 class="card__t"><a href="place-calloway-berry-farm.html">Calloway Berry Farm</a></h3>
+    <p>Pick-your-own strawberries in spring and a farm stand with jam, honey and cider the rest of the year. Buckets provided.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Strawberry season (about 04/20 to 05/31): daily 8 AM to 6 PM. Farm stand: Thursday to Sunday 10 AM to 5 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-calloway-berry-farm.html#book">Check picking conditions<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="calloway-berry-farm" aria-label="Show Calloway Berry Farm on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="calloway-berry-farm" data-title="Calloway Berry Farm" data-kind="do" data-town="Calloway" data-href="place-calloway-berry-farm.html" data-img="strawberries" aria-pressed="false" aria-label="Save Calloway Berry Farm to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-pruitt-sunflowers" data-item data-type="do" data-town="calloway" data-cat="Farms" data-free="false" data-x="238" data-y="208">
+  <a class="card__img" href="place-pruitt-sunflowers.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/sunflowers-1280.webp" srcset="assets/img/sunflowers-1280.webp 1280w, assets/img/sunflowers.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Smiling woman standing in a field of sunflowers" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#calloway">Calloway</a> <span aria-hidden="true">&middot;</span> Farms </p>
+    <h3 class="card__t"><a href="place-pruitt-sunflowers.html">Pruitt Family Sunflowers</a></h3>
+    <p>Ten acres of sunflowers in bloom for about three weeks each July. $8 per person, cut stems $1 each.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>July bloom only: daily 8 AM to 8 PM. Dates posted when the first field opens.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-pruitt-sunflowers.html#book">See bloom dates<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="pruitt-sunflowers" aria-label="Show Pruitt Family Sunflowers on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="pruitt-sunflowers" data-title="Pruitt Family Sunflowers" data-kind="do" data-town="Calloway" data-href="place-pruitt-sunflowers.html" data-img="sunflowers" aria-pressed="false" aria-label="Save Pruitt Family Sunflowers to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-calloway-barnyard" data-item data-type="do" data-town="calloway" data-cat="Farms" data-free="false" data-x="225" data-y="282">
+  <a class="card__img" href="place-calloway-barnyard.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/pony-1280.webp" srcset="assets/img/pony-1280.webp 1280w, assets/img/pony.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Boy in a red shirt feeding a pony from a yellow basket" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#calloway">Calloway</a> <span aria-hidden="true">&middot;</span> Farms </p>
+    <h3 class="card__t"><a href="place-calloway-barnyard.html">Calloway Children&#x27;s Barnyard</a></h3>
+    <p>Goats, ponies and chickens children can feed, plus a hay maze in the fall. Strollers fit on every path.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>March to November: Friday to Sunday 10 AM to 4 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-calloway-barnyard.html#book">Buy tickets<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="calloway-barnyard" aria-label="Show Calloway Children&#x27;s Barnyard on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="calloway-barnyard" data-title="Calloway Children&#x27;s Barnyard" data-kind="do" data-town="Calloway" data-href="place-calloway-barnyard.html" data-img="pony" aria-pressed="false" aria-label="Save Calloway Children&#x27;s Barnyard to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-old-mill-vineyard" data-item data-type="do" data-town="calloway" data-cat="Food &amp; drink" data-free="false" data-x="150" data-y="290">
+  <a class="card__img" href="place-old-mill-vineyard.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/vineyard-1280.webp" srcset="assets/img/vineyard-1280.webp 1280w, assets/img/vineyard.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Two men walking through a vineyard holding glasses of wine" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#calloway">Calloway</a> <span aria-hidden="true">&middot;</span> Food &amp; drink </p>
+    <h3 class="card__t"><a href="place-old-mill-vineyard.html">Old Mill Vineyard</a></h3>
+    <p>Family vineyard with tastings of six wines on the porch or in the rows. Food trucks on Saturdays.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Thursday and Friday 12 to 6 PM, Saturday 11 AM to 8 PM, Sunday 12 to 5 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-old-mill-vineyard.html#book">Book a tasting<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="old-mill-vineyard" aria-label="Show Old Mill Vineyard on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="old-mill-vineyard" data-title="Old Mill Vineyard" data-kind="do" data-town="Calloway" data-href="place-old-mill-vineyard.html" data-img="vineyard" aria-pressed="false" aria-label="Save Old Mill Vineyard to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-saturday-market" data-item data-type="do" data-town="merritt" data-cat="Shopping" data-free="true" data-x="600" data-y="262">
+  <a class="card__img" href="place-saturday-market.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/market-1280.webp" srcset="assets/img/market-1280.webp 1280w, assets/img/market.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Two shoppers choosing squash and gourds at an outdoor market stall" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="town-merritt.html">Merritt</a> <span aria-hidden="true">&middot;</span> Shopping <span class="tag tag--free">Free</span></p>
+    <h3 class="card__t"><a href="place-saturday-market.html">Merritt Saturday Market</a></h3>
+    <p>About 40 farmers, bakers and makers on the courthouse green. SNAP and EBT accepted at the market booth.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>April to November: Saturday 8 AM to 12 PM. December: indoor market on 12/19/2026.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-saturday-market.html#book">See this week&#x27;s vendors<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="saturday-market" aria-label="Show Merritt Saturday Market on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="saturday-market" data-title="Merritt Saturday Market" data-kind="do" data-town="Merritt" data-href="place-saturday-market.html" data-img="market" aria-pressed="false" aria-label="Save Merritt Saturday Market to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-main-street-walk" data-item data-type="do" data-town="merritt" data-cat="History" data-free="true" data-x="570" data-y="298">
+  <a class="card__img" href="place-main-street-walk.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/storefronts-1280.webp" srcset="assets/img/storefronts-1280.webp 1280w, assets/img/storefronts.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Row of painted historic storefronts on a small-town main street" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="town-merritt.html">Merritt</a> <span aria-hidden="true">&middot;</span> History <span class="tag tag--free">Free</span></p>
+    <h3 class="card__t"><a href="place-main-street-walk.html">Merritt Main Street Historic District</a></h3>
+    <p>Six blocks of 1890s to 1920s storefronts with a printed walking-tour map at the visitor center. About 45 minutes.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Always open. Visitor center: Monday to Saturday 9 AM to 5 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-main-street-walk.html#book">Download the walking map<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="main-street-walk" aria-label="Show Merritt Main Street Historic District on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="main-street-walk" data-title="Merritt Main Street Historic District" data-kind="do" data-town="Merritt" data-href="place-main-street-walk.html" data-img="storefronts" aria-pressed="false" aria-label="Save Merritt Main Street Historic District to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-sorrel-creek-trail" data-item data-type="do" data-town="sorrel-creek" data-cat="Lake &amp; outdoors" data-free="true" data-x="655" data-y="462">
+  <a class="card__img" href="place-sorrel-creek-trail.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/hike-1280.webp" srcset="assets/img/hike-1280.webp 1280w, assets/img/hike.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Two adults and a child holding hands on a trail through the woods" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#sorrel-creek">Sorrel Creek</a> <span aria-hidden="true">&middot;</span> Lake &amp; outdoors <span class="tag tag--free">Free</span></p>
+    <h3 class="card__t"><a href="place-sorrel-creek-trail.html">Sorrel Creek Trail</a></h3>
+    <p>4.2-mile out-and-back along the creek with two footbridges. Mostly flat. Dogs on leash welcome.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Daily, sunrise to sunset.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-sorrel-creek-trail.html#book">Trail map<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="sorrel-creek-trail" aria-label="Show Sorrel Creek Trail on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="sorrel-creek-trail" data-title="Sorrel Creek Trail" data-kind="do" data-town="Sorrel Creek" data-href="place-sorrel-creek-trail.html" data-img="hike" aria-pressed="false" aria-label="Save Sorrel Creek Trail to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-rail-trail" data-item data-type="do" data-town="dunmore" data-cat="Lake &amp; outdoors" data-free="true" data-x="490" data-y="352">
+  <a class="card__img" href="place-rail-trail.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/bikes-1280.webp" srcset="assets/img/bikes-1280.webp 1280w, assets/img/bikes.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="A man and a woman riding bicycles on a paved path next to green fields" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#dunmore">Dunmore</a> <span aria-hidden="true">&middot;</span> Lake &amp; outdoors <span class="tag tag--free">Free</span></p>
+    <h3 class="card__t"><a href="place-rail-trail.html">Tolliver Rail Trail</a></h3>
+    <p>11 paved miles from downtown Merritt to Dunmore on the old rail bed. Bike rentals at both ends.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Daily, sunrise to sunset. Rentals Friday to Sunday 9 AM to 5 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-rail-trail.html#book">Rent a bike<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="rail-trail" aria-label="Show Tolliver Rail Trail on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="rail-trail" data-title="Tolliver Rail Trail" data-kind="do" data-town="Dunmore" data-href="place-rail-trail.html" data-img="bikes" aria-pressed="false" aria-label="Save Tolliver Rail Trail to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-courthouse-bluegrass" data-item data-type="do" data-town="merritt" data-cat="Music" data-free="true" data-x="618" data-y="292">
+  <a class="card__img" href="place-courthouse-bluegrass.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/music-1280.webp" srcset="assets/img/music-1280.webp 1280w, assets/img/music.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Bluegrass band playing under a tent for an audience in lawn chairs" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="town-merritt.html">Merritt</a> <span aria-hidden="true">&middot;</span> Music <span class="tag tag--free">Free</span></p>
+    <h3 class="card__t"><a href="place-courthouse-bluegrass.html">Courthouse Green Bluegrass Nights</a></h3>
+    <p>Local string bands on the third Thursday of every month. Bring a chair. Indoors at the Merritt Theater from December to February.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Third Thursday of the month, 6:30 to 8:30 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-courthouse-bluegrass.html#book">See the lineup<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="courthouse-bluegrass" aria-label="Show Courthouse Green Bluegrass Nights on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="courthouse-bluegrass" data-title="Courthouse Green Bluegrass Nights" data-kind="do" data-town="Merritt" data-href="place-courthouse-bluegrass.html" data-img="music" aria-pressed="false" aria-label="Save Courthouse Green Bluegrass Nights to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-athletic-park" data-item data-type="do" data-town="dunmore" data-cat="Sports" data-free="true" data-x="365" data-y="438">
+  <a class="card__img" href="place-athletic-park.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/softball-1280.webp" srcset="assets/img/softball-1280.webp 1280w, assets/img/softball.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Girls softball team posing together and smiling" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#dunmore">Dunmore</a> <span aria-hidden="true">&middot;</span> Sports <span class="tag tag--free">Free</span></p>
+    <h3 class="card__t"><a href="place-athletic-park.html">Dunmore Athletic Park</a></h3>
+    <p>Eight lighted diamonds, six soccer fields, concessions and a playground. Host site for 30 weekend tournaments a year.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Daily 7 AM to 11 PM. Concessions open on tournament weekends.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-athletic-park.html#book">Tournament calendar<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="athletic-park" aria-label="Show Dunmore Athletic Park on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="athletic-park" data-title="Dunmore Athletic Park" data-kind="do" data-town="Dunmore" data-href="place-athletic-park.html" data-img="softball" aria-pressed="false" aria-label="Save Dunmore Athletic Park to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article></div></section><section class="list" id="eat" data-list="eat" aria-labelledby="eat-h"><h2 class="h3 list__h" id="eat-h">Eat and drink <span class="list__n" data-list-n>6</span></h2><p class="list__p">Barbecue, breakfast, coffee, dinner on the lake and a brewery.</p><div class="cards"><article class="card" id="l-pine-ember" data-item data-type="eat" data-town="dunmore" data-cat="Barbecue" data-free="false" data-x="412" data-y="388">
+  <a class="card__img" href="place-pine-ember.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/bbq-1280.webp" srcset="assets/img/bbq-1280.webp 1280w, assets/img/bbq.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Tray of pulled pork with mac and cheese, potato salad, slaw and sauces" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#dunmore">Dunmore</a> <span aria-hidden="true">&middot;</span> Barbecue </p>
+    <h3 class="card__t"><a href="place-pine-ember.html">Pine &amp; Ember Barbecue</a></h3>
+    <p>Eastern-style chopped pork cooked over oak, plus brisket on weekends. Team trays for 10 to 40 people with a day&#x27;s notice.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Tuesday to Saturday 11 AM to 8 PM, Sunday 11 AM to 3 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-pine-ember.html#book">See the menu<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="pine-ember" aria-label="Show Pine &amp; Ember Barbecue on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="pine-ember" data-title="Pine &amp; Ember Barbecue" data-kind="eat" data-town="Dunmore" data-href="place-pine-ember.html" data-img="bbq" aria-pressed="false" aria-label="Save Pine &amp; Ember Barbecue to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-hatties" data-item data-type="eat" data-town="merritt" data-cat="Breakfast" data-free="false" data-x="560" data-y="272">
+  <a class="card__img" href="place-hatties.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/breakfast-1280.webp" srcset="assets/img/breakfast-1280.webp 1280w, assets/img/breakfast.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Breakfast table with French toast, strawberries, orange slices, juice and coffee" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="town-merritt.html">Merritt</a> <span aria-hidden="true">&middot;</span> Breakfast </p>
+    <h3 class="card__t"><a href="place-hatties.html">Hattie&#x27;s Kitchen</a></h3>
+    <p>Breakfast and lunch on Main Street since 1962. Biscuits, French toast and a daily vegetable plate.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Daily 6:30 AM to 2 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-hatties.html#book">See the menu<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="hatties" aria-label="Show Hattie&#x27;s Kitchen on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="hatties" data-title="Hattie&#x27;s Kitchen" data-kind="eat" data-town="Merritt" data-href="place-hatties.html" data-img="breakfast" aria-pressed="false" aria-label="Save Hattie&#x27;s Kitchen to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-courthouse-coffee" data-item data-type="eat" data-town="merritt" data-cat="Coffee" data-free="false" data-x="598" data-y="300">
+  <a class="card__img" href="place-courthouse-coffee.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/cafe-1280.webp" srcset="assets/img/cafe-1280.webp 1280w, assets/img/cafe.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Two women laughing over iced coffees at a wooden table by a window" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="town-merritt.html">Merritt</a> <span aria-hidden="true">&middot;</span> Coffee </p>
+    <h3 class="card__t"><a href="place-courthouse-coffee.html">Courthouse Coffee</a></h3>
+    <p>Coffee, tea and pastries across from the courthouse green, with long tables and free Wi-Fi.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Monday to Saturday 7 AM to 5 PM, Sunday 8 AM to 2 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-courthouse-coffee.html#book">See the menu<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="courthouse-coffee" aria-label="Show Courthouse Coffee on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="courthouse-coffee" data-title="Courthouse Coffee" data-kind="eat" data-town="Merritt" data-href="place-courthouse-coffee.html" data-img="cafe" aria-pressed="false" aria-label="Save Courthouse Coffee to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-exit-150-coffee" data-item data-type="eat" data-town="merritt" data-cat="Coffee" data-free="false" data-x="612" data-y="352">
+  <a class="card__img" href="place-exit-150-coffee.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/coffeehouse-1280.webp" srcset="assets/img/coffeehouse-1280.webp 1280w, assets/img/coffeehouse.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="White wooden coffee house with a covered porch and string lights" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="town-merritt.html">Merritt</a> <span aria-hidden="true">&middot;</span> Coffee </p>
+    <h3 class="card__t"><a href="place-exit-150-coffee.html">Exit 150 Coffee House</a></h3>
+    <p>Drive-through and porch seating one minute off I-40. Breakfast sandwiches all day and clean restrooms.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Daily 6 AM to 7 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-exit-150-coffee.html#book">Order ahead<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="exit-150-coffee" aria-label="Show Exit 150 Coffee House on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="exit-150-coffee" data-title="Exit 150 Coffee House" data-kind="eat" data-town="Merritt" data-href="place-exit-150-coffee.html" data-img="coffeehouse" aria-pressed="false" aria-label="Save Exit 150 Coffee House to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-ferry-landing-grill" data-item data-type="eat" data-town="ash-ferry" data-cat="Dinner" data-free="false" data-x="818" data-y="246">
+  <a class="card__img" href="place-ferry-landing-grill.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/dinner-1280.webp" srcset="assets/img/dinner-1280.webp 1280w, assets/img/dinner.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Woman eating a dish at a busy restaurant table with friends" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#ash-ferry">Ash Ferry</a> <span aria-hidden="true">&middot;</span> Dinner </p>
+    <h3 class="card__t"><a href="place-ferry-landing-grill.html">Ferry Landing Grill</a></h3>
+    <p>Fried catfish, burgers and salads on a deck over the lake. Reservations for groups of 8 or more.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Wednesday to Sunday 4 to 9 PM. Saturday and Sunday lunch from 11:30 AM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-ferry-landing-grill.html#book">Reserve a table<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="ferry-landing-grill" aria-label="Show Ferry Landing Grill on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="ferry-landing-grill" data-title="Ferry Landing Grill" data-kind="eat" data-town="Ash Ferry" data-href="place-ferry-landing-grill.html" data-img="dinner" aria-pressed="false" aria-label="Save Ferry Landing Grill to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-mill-town-brewing" data-item data-type="eat" data-town="merritt" data-cat="Brewery" data-free="false" data-x="545" data-y="300">
+  <a class="card__img" href="place-mill-town-brewing.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/taproom-1280.webp" srcset="assets/img/taproom-1280.webp 1280w, assets/img/taproom.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Busy brewery taproom with people at tables and the bar" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="town-merritt.html">Merritt</a> <span aria-hidden="true">&middot;</span> Brewery </p>
+    <h3 class="card__t"><a href="place-mill-town-brewing.html">Mill Town Brewing</a></h3>
+    <p>Brewery in a 1910 cotton warehouse. Twelve taps, pizza from the wood oven, trivia on Tuesdays.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Tuesday to Thursday 3 to 10 PM, Friday and Saturday 12 to 11 PM, Sunday 12 to 8 PM.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-mill-town-brewing.html#book">See the tap list<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="mill-town-brewing" aria-label="Show Mill Town Brewing on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="mill-town-brewing" data-title="Mill Town Brewing" data-kind="eat" data-town="Merritt" data-href="place-mill-town-brewing.html" data-img="taproom" aria-pressed="false" aria-label="Save Mill Town Brewing to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article></div></section><section class="list" id="stay" data-list="stay" aria-labelledby="stay-h"><h2 class="h3 list__h" id="stay-h">Places to stay <span class="list__n" data-list-n>5</span></h2><p class="list__p">Inn, cabins, a lake lodge, a hotel at Exit 145 and a campground.</p><div class="cards"><article class="card" id="l-merritt-inn" data-item data-type="stay" data-town="merritt" data-cat="Bed &amp; breakfast" data-free="false" data-x="575" data-y="255">
+  <a class="card__img" href="place-merritt-inn.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/inn-1280.webp" srcset="assets/img/inn-1280.webp 1280w, assets/img/inn.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Covered front porch of an inn with two wooden chairs and a small table" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="town-merritt.html">Merritt</a> <span aria-hidden="true">&middot;</span> Bed &amp; breakfast </p>
+    <h3 class="card__t"><a href="place-merritt-inn.html">The Merritt Inn</a></h3>
+    <p>Seven rooms in an 1898 house two blocks from Main Street. Breakfast included, rocking-chair porch.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Check-in 3 to 7 PM. From $165 a night.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-merritt-inn.html#book">Book a room<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="merritt-inn" aria-label="Show The Merritt Inn on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="merritt-inn" data-title="The Merritt Inn" data-kind="stay" data-town="Merritt" data-href="place-merritt-inn.html" data-img="inn" aria-pressed="false" aria-label="Save The Merritt Inn to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-lake-cabins" data-item data-type="stay" data-town="ash-ferry" data-cat="Cabins" data-free="false" data-x="735" data-y="212">
+  <a class="card__img" href="place-lake-cabins.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/cabin-1280.webp" srcset="assets/img/cabin-1280.webp 1280w, assets/img/cabin.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Wooden cabin among autumn trees at the edge of a lake" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#ash-ferry">Ash Ferry</a> <span aria-hidden="true">&middot;</span> Cabins </p>
+    <h3 class="card__t"><a href="place-lake-cabins.html">Ash Ferry Lake Cabins</a></h3>
+    <p>Twelve one- and two-bedroom cabins with docks and kayaks. Two-night minimum on weekends.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Check-in 4 PM. From $189 a night.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-lake-cabins.html#book">Check availability<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="lake-cabins" aria-label="Show Ash Ferry Lake Cabins on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="lake-cabins" data-title="Ash Ferry Lake Cabins" data-kind="stay" data-town="Ash Ferry" data-href="place-lake-cabins.html" data-img="cabin" aria-pressed="false" aria-label="Save Ash Ferry Lake Cabins to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-lake-lodge" data-item data-type="stay" data-town="ash-ferry" data-cat="Lodge" data-free="false" data-x="865" data-y="200">
+  <a class="card__img" href="place-lake-lodge.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/sunset-1280.webp" srcset="assets/img/sunset-1280.webp 1280w, assets/img/sunset.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Two Adirondack chairs on a lake dock at sunset" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#ash-ferry">Ash Ferry</a> <span aria-hidden="true">&middot;</span> Lodge </p>
+    <h3 class="card__t"><a href="place-lake-lodge.html">Ash Ferry Lodge</a></h3>
+    <p>24-room lodge on the east shore with a swimming dock and fire pits. Walk to Ferry Landing Grill.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Check-in 3 PM. From $139 a night.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-lake-lodge.html#book">Book a room<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="lake-lodge" aria-label="Show Ash Ferry Lodge on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="lake-lodge" data-title="Ash Ferry Lodge" data-kind="stay" data-town="Ash Ferry" data-href="place-lake-lodge.html" data-img="sunset" aria-pressed="false" aria-label="Save Ash Ferry Lodge to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-dunmore-junction" data-item data-type="stay" data-town="dunmore" data-cat="Hotel" data-free="false" data-x="378" data-y="388">
+  <a class="card__img" href="place-dunmore-junction.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/hotel-1280.webp" srcset="assets/img/hotel-1280.webp 1280w, assets/img/hotel.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Hotel room with a made bed, lamp and nightstand" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#dunmore">Dunmore</a> <span aria-hidden="true">&middot;</span> Hotel </p>
+    <h3 class="card__t"><a href="place-dunmore-junction.html">Dunmore Junction Hotel</a></h3>
+    <p>96 rooms at Exit 145 with free breakfast, an indoor pool and team rates. Five minutes from the athletic park.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Check-in 3 PM. From $109 a night. Team blocks of 10+ rooms.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-dunmore-junction.html#book">Book a room<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="dunmore-junction" aria-label="Show Dunmore Junction Hotel on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="dunmore-junction" data-title="Dunmore Junction Hotel" data-kind="stay" data-town="Dunmore" data-href="place-dunmore-junction.html" data-img="hotel" aria-pressed="false" aria-label="Save Dunmore Junction Hotel to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-sorrel-creek-campground" data-item data-type="stay" data-town="sorrel-creek" data-cat="Camping" data-free="false" data-x="600" data-y="505">
+  <a class="card__img" href="place-sorrel-creek-campground.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/camp-1280.webp" srcset="assets/img/camp-1280.webp 1280w, assets/img/camp.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Two young girls laughing in front of a red tent in the woods" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#sorrel-creek">Sorrel Creek</a> <span aria-hidden="true">&middot;</span> Camping </p>
+    <h3 class="card__t"><a href="place-sorrel-creek-campground.html">Sorrel Creek Campground</a></h3>
+    <p>48 tent and RV sites under the pines, hot showers and a camp store. On the Sorrel Creek Trail.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Open 03/15 to 11/30. Tent sites $28, RV sites $45 a night.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-sorrel-creek-campground.html#book">Reserve a site<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="iconbtn" data-fly="sorrel-creek-campground" aria-label="Show Sorrel Creek Campground on the map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button type="button" class="heart" data-save="sorrel-creek-campground" data-title="Sorrel Creek Campground" data-kind="stay" data-town="Sorrel Creek" data-href="place-sorrel-creek-campground.html" data-img="camp" aria-pressed="false" aria-label="Save Sorrel Creek Campground to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article></div></section>
+  <p class="empty" data-empty hidden>No places match these filters. <button type="button" class="linkbtn" data-reset>Clear filters</button></p>
+  </div>
+  <aside class="explore__map" data-map-panel aria-label="Map"><div class="lmapwrap "><div class="lmap" data-map="explore" data-lenis-prevent role="region" aria-label="Map of places in Tolliver County. The pins follow your filters."></div><p class="lmap__key" aria-hidden="true"><span><i class="k k--do"></i>Things to do</span><span><i class="k k--eat"></i>Eat &amp; drink</span><span><i class="k k--stay"></i>Stay</span><span><i class="k k--event"></i>Event</span><span><i class="k k--exit"></i>I&#8209;40 exit</span></p><p class="map__hint">Pins follow your filters. Use the pin button on a listing to find it on the map.</p></div></aside>
+</div>
+</main>
+<section class="news" aria-labelledby="news-h">
+  <div class="wrap news__in">
+    <div>
+      <h2 id="news-h" class="h3">Get the Tolliver weekend email</h2>
+      <p>One email on the first Thursday of the month: events for the next four weekends, new places and one itinerary. Unsubscribe any time.</p>
+    </div>
+    <form class="news__form" data-news novalidate>
+      <label for="news-email">Email address</label>
+      <div class="news__row"><input id="news-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"><button class="btn btn--clay" type="submit">Sign up</button></div>
+      <p class="news__msg" data-news-msg role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__lead">Visit Tolliver is the tourism office for Tolliver County, North Carolina.</p>
+      <p>Visitor center: 101 Main Street, Merritt, NC<br>Monday to Saturday, 9 AM to 5 PM</p>
+    </div>
+    <nav class="foot__col" aria-labelledby="fc-plan"><p class="foot__label" id="fc-plan">Plan</p><ul>
+      <li><a href="explore.html#do">Things to do</a></li><li><a href="explore.html#eat">Eat and drink</a></li><li><a href="explore.html#stay">Places to stay</a></li><li><a href="events.html">Events</a></li>
+    </ul></nav>
+    <nav class="foot__col" aria-labelledby="fc-exp"><p class="foot__label" id="fc-exp">Explore</p><ul>
+      <li><a href="towns.html">Towns</a></li><li><a href="stories.html">Stories</a></li><li><a href="sports.html">Groups and sports</a></li><li><a href="quick-stop.html">I-40 quick stops</a></li>
+    </ul></nav>
+    <nav class="foot__col" aria-labelledby="fc-loc"><p class="foot__label" id="fc-loc">Locals and partners</p><ul>
+      <li><a href="partners.html">Partners</a></li><li><a href="partners.html#login">Partner login</a></li><li><a href="events.html#submit">Submit an event</a></li><li><a href="partners.html#locals">Locals' guide</a></li><li><a href="plan.html#faq">Questions</a></li>
+    </ul></nav>  </div>
+  <p class="foot__word" aria-hidden="true">Tolliver</p>
+  <div class="wrap foot__fine">
+    <p>Concept website by <a href="https://ponceconsulting.org/web-portfolio/">Ponce Consulting</a>. Tolliver County, its towns and businesses are fictional. Photos from Unsplash (see CREDITS.md).</p>
+  </div>
+</footer>
+<div class="drawer" data-trip-drawer hidden>
+  <div class="drawer__scrim" data-trip-close></div>
+  <section class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="trip-h" tabindex="-1">
+    <header class="drawer__head"><h2 id="trip-h">My Trip</h2><button type="button" class="x" data-trip-close aria-label="Close My Trip">&times;</button></header>
+    <p class="drawer__empty" data-trip-empty>Tap the heart on any place or event to save it here. Your list stays on this device.</p>
+    <ol class="drawer__list" data-trip-list></ol>
+    <div class="drawer__foot"><a class="btn btn--clay" href="plan.html#builder">Turn this into a weekend plan</a><button type="button" class="btn btn--line" data-trip-clear>Clear list</button></div>
+  </section>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<script src="assets/vendor/gsap.min.js?v=202612021151" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=202612021151" defer></script>
+<script src="assets/vendor/lenis.min.js?v=202612021151" defer></script>
+<script src="assets/vendor/leaflet/leaflet.js?v=202612021151" defer></script>
+<script src="js/geo.js?v=202612021151" defer></script>
+<script src="js/site.js?v=202612021151" defer></script>
+</body>
+</html>

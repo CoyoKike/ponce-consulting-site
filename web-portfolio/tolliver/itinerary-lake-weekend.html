@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A lake weekend in Ash Ferry, Tolliver County NC | Itinerary | Visit Tolliver</title>
+<meta name="description" content="Two-day itinerary for Ash Ferry Lake in Tolliver County, NC: cabin, kayaking, the swimming beach, fishing pier, dinner on the water and Sorrel Creek Trail.">
+<link rel="canonical" href="https://ponceconsulting.org/web-portfolio/tolliver/itinerary-lake-weekend.html">
+<meta property="og:title" content="A lake weekend in Ash Ferry, Tolliver County NC | Itinerary | Visit Tolliver">
+<meta property="og:description" content="Two-day itinerary for Ash Ferry Lake in Tolliver County, NC: cabin, kayaking, the swimming beach, fishing pier, dinner on the water and Sorrel Creek Trail.">
+<meta property="og:image" content="https://ponceconsulting.org/web-portfolio/_img/tolliver.jpg">
+<meta name="theme-color" content="#1f3a2c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v=202612021151">
+<link rel="stylesheet" href="css/site.css?v=202612021151">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#org",
+ "name": "Visit Tolliver",
+ "url": "https://ponceconsulting.org/web-portfolio/tolliver/",
+ "description": "Official visitor guide for Tolliver County, North Carolina (concept site)."
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "TouristTrip",
+ "name": "A lake weekend in Ash Ferry",
+ "itinerary": {
+  "@type": "ItemList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "item": {
+     "@type": "LodgingBusiness",
+     "name": "Ash Ferry Lake Cabins",
+     "description": "Twelve one- and two-bedroom cabins with docks and kayaks. Two-night minimum on weekends.",
+     "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/cabin.webp",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ash Ferry",
+      "addressRegion": "NC",
+      "addressCountry": "US"
+     },
+     "containedInPlace": {
+      "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "item": {
+     "@type": "Restaurant",
+     "name": "Ferry Landing Grill",
+     "description": "Fried catfish, burgers and salads on a deck over the lake. Reservations for groups of 8 or more.",
+     "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/dinner.webp",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ash Ferry",
+      "addressRegion": "NC",
+      "addressCountry": "US"
+     },
+     "containedInPlace": {
+      "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "item": {
+     "@type": "TouristAttraction",
+     "name": "Ash Ferry Paddle Co.",
+     "description": "Kayak, canoe and paddleboard rentals at the public dock. Single kayak $20 for two hours, life vests included.",
+     "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/kayak.webp",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ash Ferry",
+      "addressRegion": "NC",
+      "addressCountry": "US"
+     },
+     "containedInPlace": {
+      "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+     },
+     "isAccessibleForFree": false
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "item": {
+     "@type": "TouristAttraction",
+     "name": "Ash Ferry Lake Beach",
+     "description": "Sandy swimming area with a roped-off shallow zone, picnic shelters and restrooms. Lifeguards in summer.",
+     "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/swim.webp",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ash Ferry",
+      "addressRegion": "NC",
+      "addressCountry": "US"
+     },
+     "containedInPlace": {
+      "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+     },
+     "isAccessibleForFree": true
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 5,
+    "item": {
+     "@type": "LodgingBusiness",
+     "name": "Ash Ferry Lodge",
+     "description": "24-room lodge on the east shore with a swimming dock and fire pits. Walk to Ferry Landing Grill.",
+     "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/sunset.webp",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ash Ferry",
+      "addressRegion": "NC",
+      "addressCountry": "US"
+     },
+     "containedInPlace": {
+      "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 6,
+    "item": {
+     "@type": "TouristAttraction",
+     "name": "Ferry Point Fishing Pier",
+     "description": "Accessible 300-foot pier for bass, crappie and catfish. Bait shop at the parking lot. NC fishing license required for ages 16 and up.",
+     "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/fishing.webp",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ash Ferry",
+      "addressRegion": "NC",
+      "addressCountry": "US"
+     },
+     "containedInPlace": {
+      "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+     },
+     "isAccessibleForFree": true
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 7,
+    "item": {
+     "@type": "TouristAttraction",
+     "name": "Sorrel Creek Trail",
+     "description": "4.2-mile out-and-back along the creek with two footbridges. Mostly flat. Dogs on leash welcome.",
+     "image": "https://ponceconsulting.org/web-portfolio/tolliver/assets/img/hike.webp",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sorrel Creek",
+      "addressRegion": "NC",
+      "addressCountry": "US"
+     },
+     "containedInPlace": {
+      "@id": "https://ponceconsulting.org/web-portfolio/tolliver/#destination"
+     },
+     "isAccessibleForFree": true
+    }
+   }
+  ]
+ }
+}</script>
+</head>
+<body data-page="plan">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="index.html" aria-label="Visit Tolliver, home">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#1f3a2c"/><path d="M8 30c5-4 9-4 13 0s9 4 13 0 7-3 9-2v6c-2-1-5-1-9 2s-9 4-13 0-8-4-13 0Z" fill="#7fb3c7"/><path d="m11 26 8-11 5 6 4-4 9 9Z" fill="#e3a93c"/></svg>
+      <span class="brand__name">Visit <b>Tolliver</b></span>
+    </a>
+    <button type="button" class="menu__btn" aria-expanded="false" aria-controls="mainnav" data-menu-btn><span>Menu</span><span class="menu__bars" aria-hidden="true"><i></i><i></i></span></button>
+    <nav class="menu" id="mainnav" aria-label="Main"><ul class="nav"><li><a href="explore.html#do">Things To Do</a></li><li><a href="explore.html#eat">Eat &amp; Drink</a></li><li><a href="explore.html#stay">Stay</a></li><li><a href="events.html">Events</a></li><li><a href="plan.html" aria-current="page">Plan Your Trip</a></li></ul></nav>
+    <button type="button" class="tripbtn" data-trip-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span>My Trip</span><span class="tripbtn__n" data-trip-count>0</span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<article>
+<section class="pagehead pagehead--img pagehead--tall">
+  <div class="pagehead__media"><img class="" src="assets/img/kayak2-1280.webp" srcset="assets/img/kayak2-1280.webp 1280w, assets/img/kayak2.webp 2000w" sizes="100vw" alt="Two people paddling a green kayak on a lake" decoding="async"></div>
+  <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="plan.html">Plan your trip</a></li><li aria-current="page">A lake weekend in Ash Ferry</li></ol></nav>
+    <p class="kicker kicker--light">Itinerary &middot; 2 days &middot; 7 stops</p>
+    <h1 class="h1">A lake weekend in Ash Ferry</h1>
+    <p class="lede">Swim, paddle, fish and eat on the water, all within 10 minutes of your cabin.</p>
+  </div>
+</section>
+<div class="wrap itpage">
+  <ol class="stops"><li class="stop"><span class="stop__n" aria-hidden="true">1</span><div class="stop__img"><img class="" src="assets/img/cabin-1280.webp" srcset="assets/img/cabin-1280.webp 1280w, assets/img/cabin.webp 2000w" sizes="(max-width: 700px) 100vw, 260px" alt="Wooden cabin among autumn trees at the edge of a lake" loading="lazy" decoding="async"></div><div><p class="card__meta">Friday 4 PM</p><h3 class="card__t"><a href="place-lake-cabins.html">Ash Ferry Lake Cabins</a></h3><p>Check in at your cabin. Each one has its own dock and two kayaks.</p><p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Check-in 4 PM. From $189 a night.</span></p><button type="button" class="heart" data-save="lake-cabins" data-title="Ash Ferry Lake Cabins" data-kind="stay" data-town="Ash Ferry" data-href="place-lake-cabins.html" data-img="cabin" aria-pressed="false" aria-label="Save Ash Ferry Lake Cabins to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></div></li><li class="stop"><span class="stop__n" aria-hidden="true">2</span><div class="stop__img"><img class="" src="assets/img/dinner-1280.webp" srcset="assets/img/dinner-1280.webp 1280w, assets/img/dinner.webp 2000w" sizes="(max-width: 700px) 100vw, 260px" alt="Woman eating a dish at a busy restaurant table with friends" loading="lazy" decoding="async"></div><div><p class="card__meta">Friday 7 PM</p><h3 class="card__t"><a href="place-ferry-landing-grill.html">Ferry Landing Grill</a></h3><p>Fried catfish on the deck. Ask for a table on the water side.</p><p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Wednesday to Sunday 4 to 9 PM. Saturday and Sunday lunch from 11:30 AM.</span></p><button type="button" class="heart" data-save="ferry-landing-grill" data-title="Ferry Landing Grill" data-kind="eat" data-town="Ash Ferry" data-href="place-ferry-landing-grill.html" data-img="dinner" aria-pressed="false" aria-label="Save Ferry Landing Grill to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></div></li><li class="stop"><span class="stop__n" aria-hidden="true">3</span><div class="stop__img"><img class="" src="assets/img/kayak-1280.webp" srcset="assets/img/kayak-1280.webp 1280w, assets/img/kayak.webp 2000w" sizes="(max-width: 700px) 100vw, 260px" alt="Woman smiling and paddling an orange kayak on a lake at sunset" loading="lazy" decoding="async"></div><div><p class="card__meta">Saturday 9 AM</p><h3 class="card__t"><a href="place-paddle-co.html">Ash Ferry Paddle Co.</a></h3><p>Paddle the north shore. The 3-mile loop takes about 90 minutes.</p><p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>April to October: Saturday and Sunday 9 AM to 6 PM. Weekdays by reservation.</span></p><button type="button" class="heart" data-save="paddle-co" data-title="Ash Ferry Paddle Co." data-kind="do" data-town="Ash Ferry" data-href="place-paddle-co.html" data-img="kayak" aria-pressed="false" aria-label="Save Ash Ferry Paddle Co. to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></div></li><li class="stop"><span class="stop__n" aria-hidden="true">4</span><div class="stop__img"><img class="" src="assets/img/swim-1280.webp" srcset="assets/img/swim-1280.webp 1280w, assets/img/swim.webp 2000w" sizes="(max-width: 700px) 100vw, 260px" alt="Child in a life vest laughing in lake water while an adult holds their hands" loading="lazy" decoding="async"></div><div><p class="card__meta">Saturday 12 PM</p><h3 class="card__t"><a href="place-ash-ferry-beach.html">Ash Ferry Lake Beach</a></h3><p>Lunch at the picnic shelters and an afternoon on the beach.</p><p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Daily, sunrise to sunset. Lifeguards 05/29 to 09/06, 10 AM to 6 PM.</span></p><button type="button" class="heart" data-save="ash-ferry-beach" data-title="Ash Ferry Lake Beach" data-kind="do" data-town="Ash Ferry" data-href="place-ash-ferry-beach.html" data-img="swim" aria-pressed="false" aria-label="Save Ash Ferry Lake Beach to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></div></li><li class="stop"><span class="stop__n" aria-hidden="true">5</span><div class="stop__img"><img class="" src="assets/img/sunset-1280.webp" srcset="assets/img/sunset-1280.webp 1280w, assets/img/sunset.webp 2000w" sizes="(max-width: 700px) 100vw, 260px" alt="Two Adirondack chairs on a lake dock at sunset" loading="lazy" decoding="async"></div><div><p class="card__meta">Saturday 6 PM</p><h3 class="card__t"><a href="place-lake-lodge.html">Ash Ferry Lodge</a></h3><p>Sunset from the lodge's swimming dock, open to the public until 9 PM.</p><p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Check-in 3 PM. From $139 a night.</span></p><button type="button" class="heart" data-save="lake-lodge" data-title="Ash Ferry Lodge" data-kind="stay" data-town="Ash Ferry" data-href="place-lake-lodge.html" data-img="sunset" aria-pressed="false" aria-label="Save Ash Ferry Lodge to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></div></li><li class="stop"><span class="stop__n" aria-hidden="true">6</span><div class="stop__img"><img class="" src="assets/img/fishing-1280.webp" srcset="assets/img/fishing-1280.webp 1280w, assets/img/fishing.webp 2000w" sizes="(max-width: 700px) 100vw, 260px" alt="Boy holding up a fish he caught on a lake dock" loading="lazy" decoding="async"></div><div><p class="card__meta">Sunday 7 AM</p><h3 class="card__t"><a href="place-ferry-point-pier.html">Ferry Point Fishing Pier</a></h3><p>Early fishing off the pier. The bait shop opens at 6.</p><p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Open 24 hours. Bait shop 6 AM to 7 PM.</span></p><button type="button" class="heart" data-save="ferry-point-pier" data-title="Ferry Point Fishing Pier" data-kind="do" data-town="Ash Ferry" data-href="place-ferry-point-pier.html" data-img="fishing" aria-pressed="false" aria-label="Save Ferry Point Fishing Pier to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></div></li><li class="stop"><span class="stop__n" aria-hidden="true">7</span><div class="stop__img"><img class="" src="assets/img/hike-1280.webp" srcset="assets/img/hike-1280.webp 1280w, assets/img/hike.webp 2000w" sizes="(max-width: 700px) 100vw, 260px" alt="Two adults and a child holding hands on a trail through the woods" loading="lazy" decoding="async"></div><div><p class="card__meta">Sunday 10 AM</p><h3 class="card__t"><a href="place-sorrel-creek-trail.html">Sorrel Creek Trail</a></h3><p>Walk the first two miles of Sorrel Creek Trail on your way to I-40.</p><p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Daily, sunrise to sunset.</span></p><button type="button" class="heart" data-save="sorrel-creek-trail" data-title="Sorrel Creek Trail" data-kind="do" data-town="Sorrel Creek" data-href="place-sorrel-creek-trail.html" data-img="hike" aria-pressed="false" aria-label="Save Sorrel Creek Trail to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></div></li></ol>
+  <aside class="itpage__map"><div class="lmapwrap route"><div class="lmap" data-map="pins" data-ids="lake-cabins,ferry-landing-grill,paddle-co,ash-ferry-beach,lake-lodge,ferry-point-pier" data-lenis-prevent role="region" aria-label="Map of the stops around Ash Ferry Lake"></div><p class="lmap__key" aria-hidden="true"><span><i class="k k--do"></i>Things to do</span><span><i class="k k--eat"></i>Eat &amp; drink</span><span><i class="k k--stay"></i>Stay</span><span><i class="k k--event"></i>Event</span><span><i class="k k--exit"></i>I&#8209;40 exit</span></p></div><p class="small">Driving total: about 25 minutes over two days. Best from May to September; the beach has lifeguards 05/29 to 09/06.</p><button type="button" class="btn btn--clay" data-save-all='[["lake-cabins", "fri"], ["ferry-landing-grill", "fri"], ["paddle-co", "sat"], ["ash-ferry-beach", "sat"], ["lake-lodge", "sat"], ["ferry-point-pier", "sun"], ["sorrel-creek-trail", "sun"]]'>Save all 7 stops to My Trip</button></aside>
+</div>
+<section class="band band--paper" aria-labelledby="near-h">
+  <div class="wrap"><div class="sh"><div><p class="kicker">Where to stay</p><h2 class="h2" id="near-h">Places to stay near the lake</h2></div></div><div class="cards"><article class="card" id="l-lake-cabins" data-item data-type="stay" data-town="ash-ferry" data-cat="Cabins" data-free="false" data-x="735" data-y="212">
+  <a class="card__img" href="place-lake-cabins.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/cabin-1280.webp" srcset="assets/img/cabin-1280.webp 1280w, assets/img/cabin.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Wooden cabin among autumn trees at the edge of a lake" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#ash-ferry">Ash Ferry</a> <span aria-hidden="true">&middot;</span> Cabins </p>
+    <h3 class="card__t"><a href="place-lake-cabins.html">Ash Ferry Lake Cabins</a></h3>
+    <p>Twelve one- and two-bedroom cabins with docks and kayaks. Two-night minimum on weekends.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Check-in 4 PM. From $189 a night.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-lake-cabins.html#book">Check availability<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="heart" data-save="lake-cabins" data-title="Ash Ferry Lake Cabins" data-kind="stay" data-town="Ash Ferry" data-href="place-lake-cabins.html" data-img="cabin" aria-pressed="false" aria-label="Save Ash Ferry Lake Cabins to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-lake-lodge" data-item data-type="stay" data-town="ash-ferry" data-cat="Lodge" data-free="false" data-x="865" data-y="200">
+  <a class="card__img" href="place-lake-lodge.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/sunset-1280.webp" srcset="assets/img/sunset-1280.webp 1280w, assets/img/sunset.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Two Adirondack chairs on a lake dock at sunset" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#ash-ferry">Ash Ferry</a> <span aria-hidden="true">&middot;</span> Lodge </p>
+    <h3 class="card__t"><a href="place-lake-lodge.html">Ash Ferry Lodge</a></h3>
+    <p>24-room lodge on the east shore with a swimming dock and fire pits. Walk to Ferry Landing Grill.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Check-in 3 PM. From $139 a night.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-lake-lodge.html#book">Book a room<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="heart" data-save="lake-lodge" data-title="Ash Ferry Lodge" data-kind="stay" data-town="Ash Ferry" data-href="place-lake-lodge.html" data-img="sunset" aria-pressed="false" aria-label="Save Ash Ferry Lodge to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article><article class="card" id="l-sorrel-creek-campground" data-item data-type="stay" data-town="sorrel-creek" data-cat="Camping" data-free="false" data-x="600" data-y="505">
+  <a class="card__img" href="place-sorrel-creek-campground.html" tabindex="-1" aria-hidden="true"><img class="" src="assets/img/camp-1280.webp" srcset="assets/img/camp-1280.webp 1280w, assets/img/camp.webp 2000w" sizes="(max-width: 700px) 100vw, 33vw" alt="Two young girls laughing in front of a red tent in the woods" loading="lazy" decoding="async"></a>
+  <div class="card__body">
+    <p class="card__meta"><a href="towns.html#sorrel-creek">Sorrel Creek</a> <span aria-hidden="true">&middot;</span> Camping </p>
+    <h3 class="card__t"><a href="place-sorrel-creek-campground.html">Sorrel Creek Campground</a></h3>
+    <p>48 tent and RV sites under the pines, hot showers and a camp store. On the Sorrel Creek Trail.</p>
+    <p class="card__hours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Open 03/15 to 11/30. Tent sites $28, RV sites $45 a night.</span></p>
+    <div class="card__act">
+      <a class="btn btn--out" href="place-sorrel-creek-campground.html#book">Reserve a site<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="card__btns"><button type="button" class="heart" data-save="sorrel-creek-campground" data-title="Sorrel Creek Campground" data-kind="stay" data-town="Sorrel Creek" data-href="place-sorrel-creek-campground.html" data-img="camp" aria-pressed="false" aria-label="Save Sorrel Creek Campground to My Trip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="heart__lbl">Save</span></button></span>
+    </div>
+  </div>
+</article></div></div>
+</section>
+</article>
+</main>
+<section class="news" aria-labelledby="news-h">
+  <div class="wrap news__in">
+    <div>
+      <h2 id="news-h" class="h3">Get the Tolliver weekend email</h2>
+      <p>One email on the first Thursday of the month: events for the next four weekends, new places and one itinerary. Unsubscribe any time.</p>
+    </div>
+    <form class="news__form" data-news novalidate>
+      <label for="news-email">Email address</label>
+      <div class="news__row"><input id="news-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"><button class="btn btn--clay" type="submit">Sign up</button></div>
+      <p class="news__msg" data-news-msg role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__lead">Visit Tolliver is the tourism office for Tolliver County, North Carolina.</p>
+      <p>Visitor center: 101 Main Street, Merritt, NC<br>Monday to Saturday, 9 AM to 5 PM</p>
+    </div>
+    <nav class="foot__col" aria-labelledby="fc-plan"><p class="foot__label" id="fc-plan">Plan</p><ul>
+      <li><a href="explore.html#do">Things to do</a></li><li><a href="explore.html#eat">Eat and drink</a></li><li><a href="explore.html#stay">Places to stay</a></li><li><a href="events.html">Events</a></li>
+    </ul></nav>
+    <nav class="foot__col" aria-labelledby="fc-exp"><p class="foot__label" id="fc-exp">Explore</p><ul>
+      <li><a href="towns.html">Towns</a></li><li><a href="stories.html">Stories</a></li><li><a href="sports.html">Groups and sports</a></li><li><a href="quick-stop.html">I-40 quick stops</a></li>
+    </ul></nav>
+    <nav class="foot__col" aria-labelledby="fc-loc"><p class="foot__label" id="fc-loc">Locals and partners</p><ul>
+      <li><a href="partners.html">Partners</a></li><li><a href="partners.html#login">Partner login</a></li><li><a href="events.html#submit">Submit an event</a></li><li><a href="partners.html#locals">Locals' guide</a></li><li><a href="plan.html#faq">Questions</a></li>
+    </ul></nav>  </div>
+  <p class="foot__word" aria-hidden="true">Tolliver</p>
+  <div class="wrap foot__fine">
+    <p>Concept website by <a href="https://ponceconsulting.org/web-portfolio/">Ponce Consulting</a>. Tolliver County, its towns and businesses are fictional. Photos from Unsplash (see CREDITS.md).</p>
+  </div>
+</footer>
+<div class="drawer" data-trip-drawer hidden>
+  <div class="drawer__scrim" data-trip-close></div>
+  <section class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="trip-h" tabindex="-1">
+    <header class="drawer__head"><h2 id="trip-h">My Trip</h2><button type="button" class="x" data-trip-close aria-label="Close My Trip">&times;</button></header>
+    <p class="drawer__empty" data-trip-empty>Tap the heart on any place or event to save it here. Your list stays on this device.</p>
+    <ol class="drawer__list" data-trip-list></ol>
+    <div class="drawer__foot"><a class="btn btn--clay" href="plan.html#builder">Turn this into a weekend plan</a><button type="button" class="btn btn--line" data-trip-clear>Clear list</button></div>
+  </section>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<script src="assets/vendor/gsap.min.js?v=202612021151" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=202612021151" defer></script>
+<script src="assets/vendor/lenis.min.js?v=202612021151" defer></script>
+<script src="assets/vendor/leaflet/leaflet.js?v=202612021151" defer></script>
+<script src="js/geo.js?v=202612021151" defer></script>
+<script src="js/site.js?v=202612021151" defer></script>
+</body>
+</html>
