@@ -130,14 +130,34 @@
     $$('#aMeasures button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === measure)));
     $('#aLegend').innerHTML = `<b>${m[1]}</b><span class="alegend__bar" style="background:linear-gradient(90deg,${m[2].join(',')})"></span><span class="alegend__ends"><span>${stops[0].toFixed(0)}%</span><span>${stops[3].toFixed(0)}%</span></span><small>by census tract</small>`;
     if (!ready) return;
-    const color = ['interpolate', ['linear'], ['get', measure], stops[0], m[2][0], stops[1], m[2][1], stops[2], m[2][2], stops[3], m[2][3]];
-    map.setPaintProperty('t-fill', 'fill-color', color);
-    map.setPaintProperty('t-3d', 'fill-extrusion-color', color);
-    map.setPaintProperty('t-3d', 'fill-extrusion-height', ['*', ['/', ['get', measure], stops[3]], 650]);
-    map.setPaintProperty('t-sel-3d', 'fill-extrusion-color', color);
-    map.setPaintProperty('t-sel-flat', 'fill-color', color);
-    map.setPaintProperty('t-sel-3d', 'fill-extrusion-height', ['+', 120, ['*', ['/', ['get', measure], stops[3]], 900]]);
+    // smooth cross-fade: tween every tract's color and height from where it is now to the new measure
+    const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const C = m[2].map(rgb);
+    const target = v => {
+      if (!(v > stops[0])) return C[0];
+      for (let i = 1; i < 4; i++) if (v <= stops[i]) { const t = (v - stops[i - 1]) / ((stops[i] - stops[i - 1]) || 1); return C[i - 1].map((c, k) => c + (C[i][k] - c) * t); }
+      return C[3];
+    };
+    const from = new Map(), to = new Map();
+    for (const f of D.tracts.features) {
+      const id = f.properties.id, v = f.properties[measure] || 0;
+      to.set(id, { c: target(v), h: Math.min(1, v / stops[3]) * 650 });
+      from.set(id, cur.get(id) || to.get(id));
+    }
+    cancelAnimationFrame(anim);
+    const dur = reduce ? 0 : 700, t0 = performance.now();
+    const step = now => {
+      const p = dur ? Math.min(1, (now - t0) / dur) : 1, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      for (const [id, b] of to) {
+        const a = from.get(id), c = a.c.map((x, k) => x + (b.c[k] - x) * e), h = a.h + (b.h - a.h) * e;
+        cur.set(id, { c, h });
+        map.setFeatureState({ source: 'tracts', id }, { c: `rgb(${c.map(Math.round).join(',')})`, h });
+      }
+      if (p < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
   }
+  const cur = new Map(); let anim = 0;
   function drawLevel() {
     if (!ready) return;
     const feats = D.districts.filter(d => d.chamber === level).map(d => ({ type: 'Feature', geometry: d.shape, properties: { id: d.id, label: d.chamber === 'City Council' ? d.district.replace('District ', 'D') : d.district.replace(/ (Suffolk|Middlesex|Norfolk).*$/, (m) => m) } }));
@@ -168,14 +188,15 @@
     const cv = map.getCanvas(); cv.setAttribute('aria-hidden', 'true'); cv.tabIndex = -1;
     map.on('load', () => {
       const firstLabel = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
-      map.addSource('tracts', { type: 'geojson', data: D.tracts });
+      map.addSource('tracts', { type: 'geojson', data: D.tracts, promoteId: 'id' });
       map.addSource('dists', { type: 'geojson', data: fc([]) });
-      map.addLayer({ id: 't-fill', type: 'fill', source: 'tracts', paint: { 'fill-opacity': .78, 'fill-outline-color': 'rgba(255,253,249,.6)' } }, firstLabel);
-      map.addLayer({ id: 't-3d', type: 'fill-extrusion', source: 'tracts', layout: { visibility: 'none' }, paint: { 'fill-extrusion-opacity': .9 } });
+      const FC = ['to-color', ['coalesce', ['feature-state', 'c'], '#f3eee5']], FH = ['coalesce', ['feature-state', 'h'], 0];
+      map.addLayer({ id: 't-fill', type: 'fill', source: 'tracts', paint: { 'fill-opacity': .78, 'fill-outline-color': 'rgba(255,253,249,.6)', 'fill-color': FC } }, firstLabel);
+      map.addLayer({ id: 't-3d', type: 'fill-extrusion', source: 'tracts', layout: { visibility: 'none' }, paint: { 'fill-extrusion-opacity': .9, 'fill-extrusion-color': FC, 'fill-extrusion-height': FH } });
       map.addSource('mask', { type: 'geojson', data: fc([]) });
       map.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': '#f3eee5', 'fill-opacity': 0, 'fill-opacity-transition': { duration: reduce ? 0 : 600 } } });
-      map.addLayer({ id: 't-sel-flat', type: 'fill', source: 'tracts', filter: ['in', ['get', 'id'], ['literal', []]], paint: { 'fill-opacity': .95, 'fill-outline-color': 'rgba(255,253,249,.7)' } });
-      map.addLayer({ id: 't-sel-3d', type: 'fill-extrusion', source: 'tracts', filter: ['in', ['get', 'id'], ['literal', []]], paint: { 'fill-extrusion-opacity': .96, 'fill-extrusion-vertical-gradient': true } });
+      map.addLayer({ id: 't-sel-flat', type: 'fill', source: 'tracts', filter: ['in', ['get', 'id'], ['literal', []]], paint: { 'fill-opacity': .95, 'fill-outline-color': 'rgba(255,253,249,.7)', 'fill-color': FC } });
+      map.addLayer({ id: 't-sel-3d', type: 'fill-extrusion', source: 'tracts', filter: ['in', ['get', 'id'], ['literal', []]], paint: { 'fill-extrusion-opacity': .96, 'fill-extrusion-vertical-gradient': true, 'fill-extrusion-color': FC, 'fill-extrusion-height': ['+', 120, ['*', 900 / 650, FH]] } });
       map.addLayer({ id: 'd-sel-fill', type: 'fill', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'fill-color': '#a63f22', 'fill-opacity': .06 } });
       map.addLayer({ id: 'd-sel-glow', type: 'line', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#a63f22', 'line-width': 14, 'line-opacity': 0, 'line-blur': 10 } });
       map.addLayer({ id: 'd-sel-casing', type: 'line', source: 'dists', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#fffdf9', 'line-width': 0, 'line-opacity': 0 } });
