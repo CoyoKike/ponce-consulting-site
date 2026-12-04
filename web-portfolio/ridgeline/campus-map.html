@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Map | Ridgeline Technical College</title>
+<meta name="description" content="Interactive campus map. Select a building to see the programs, labs, and services inside.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="map" data-over data-cta="assets/img/hero-lineworkers.jpg">
+<a class="skip" href="#main">Skip to main content</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero short" style="min-height:34vh">
+    <img src="assets/img/runway.jpg" alt="" style="object-position:50% 70%">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="ph ph-caret-right" aria-hidden="true"></i><span aria-current="page">Campus map</span></nav>
+      <h1>Campus map</h1>
+      <p>Select any building to see the programs, labs, and services inside, and where to park.</p>
+    </div>
+  </section>
+
+  <section class="section bg-concrete" aria-labelledby="mapTitle" style="padding-top:32px">
+    <div class="wrap">
+      <h2 class="vh" id="mapTitle">Interactive campus map</h2>
+      <div class="map-tools">
+        <div class="field"><label for="progFind">Where is my program?</label><select id="progFind"><option value="">Choose a program</option></select></div>
+        <div class="legend" aria-label="Map legend">
+          <span><i class="sw" style="background:#3a4651" aria-hidden="true"></i>Academic building</span>
+          <span><i class="sw" style="background:#fde4d3;box-shadow:inset 0 0 0 1px #e9b896" aria-hidden="true"></i>Student services</span>
+          <span><i class="sw" style="background:#d9dde1" aria-hidden="true"></i>Parking</span>
+          <span><i class="sw" style="background:#ff6b1a" aria-hidden="true"></i>Selected</span>
+        </div>
+      </div>
+      <div class="map-layout">
+        <div class="map-frame" id="mapFrame"></div>
+        <aside class="map-panel" id="mapPanel" aria-live="polite" aria-label="Building details"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink on-dark" aria-labelledby="hereTitle">
+    <div class="split rev">
+      <div class="split-media"><img src="assets/img/campus.jpg" alt="The Student Commons and main lawn" loading="lazy"></div>
+      <div class="split-body">
+        <h2 class="sec-title reveal" id="hereTitle">Getting <em>here.</em></h2>
+        <ol class="steps-v here-list">
+          <li class="reveal"><span class="n" aria-hidden="true"><i class="ph-bold ph-car-simple"></i></span><div><h3>Driving</h3><p>From Highway 30, take exit 112 and follow Quarry Road north for two miles. The main entrance is on the left.</p></div></li>
+          <li class="reveal" style="--d:1"><span class="n" aria-hidden="true"><i class="ph-bold ph-letter-circle-p"></i></span><div><h3>Visitor parking</h3><p>Park free in Lot A, next to the Welcome Center. No permit needed for visits and events.</p></div></li>
+          <li class="reveal" style="--d:2"><span class="n" aria-hidden="true"><i class="ph-bold ph-wheelchair"></i></span><div><h3>Accessibility</h3><p>Every building has a step-free entrance with power doors. Accessible spaces are in every lot.</p></div></li>
+        </ol>
+        <div class="btn-row reveal" style="margin-top:30px"><a class="btn btn-signal" href="events.html?type=visit">Book a campus tour</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/map.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Finder | Ridgeline Technical College</title>
+<meta name="description" content="Filter Ridgeline's 20 technical programs by career area, program length, and credential.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="programs" data-over data-cta="assets/img/runway.jpg">
+<a class="skip" href="#main">Skip to main content</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero short">
+    <img src="assets/img/welding.jpg" alt="" style="object-position:50% 40%">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="ph ph-caret-right" aria-hidden="true"></i><span aria-current="page">Programs</span></nav>
+      <h1>Find your program</h1>
+      <p>Twenty programs in six career areas. Filter by area, how long it takes, and the credential you earn.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stripTitle">
+    <div class="wrap">
+      <div class="sec-head-row">
+        <div>
+          <h2 class="sec-title reveal" id="stripTitle">Start with a career <em>area.</em></h2>
+          <p class="lede reveal">Pick one or more areas to filter the list below.</p>
+        </div>
+        <a class="link-arrow" href="#finder">Skip to all programs <i class="ph-bold ph-arrow-down" aria-hidden="true"></i></a>
+      </div>
+      <div class="area-strip reveal" id="areaStrip" role="group" aria-label="Filter by career area"></div>
+    </div>
+  </section>
+
+  <section class="section bg-concrete" id="finder" aria-label="Program finder">
+    <div class="wrap finder">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="filters-head"><h2>Filters</h2><button class="text-btn" type="button" id="clearFilters">Clear all</button></div>
+        <fieldset id="fArea"><legend>Career area</legend></fieldset>
+        <fieldset id="fLen"><legend>Program length</legend></fieldset>
+        <fieldset id="fCred"><legend>Credential</legend></fieldset>
+      </aside>
+
+      <div>
+        <div class="results-bar">
+          <div class="field search-field">
+            <label for="q">Search programs</label>
+            <div class="search-wrap"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="q" type="search" placeholder="Try welding, nurse, or CDL" autocomplete="off"></div>
+          </div>
+          <div class="field sort-field">
+            <label for="sort">Sort by</label>
+            <select id="sort"><option value="az">Name, A to Z</option><option value="short">Shortest first</option><option value="area">Career area</option></select>
+          </div>
+          <button class="btn btn-outline filters-toggle" type="button" id="filtersToggle" aria-expanded="false" aria-controls="filters"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i>Filters</button>
+        </div>
+        <div class="result-line"><p class="result-count" id="count" aria-live="polite"></p><div id="activeChips" class="chips"></div></div>
+        <div class="pgrid" id="grid"></div>
+        <div class="empty" id="empty" hidden>
+          <i class="ph ph-funnel-x" aria-hidden="true"></i>
+          <h3>No programs match those filters</h3>
+          <p>Remove a filter or try a different search word.</p>
+          <button class="btn btn-ink" type="button" id="emptyClear">Clear all filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ink on-dark" aria-labelledby="pStoryTitle">
+    <div class="wrap story">
+      <div class="story-media reveal from-left">
+        <img class="main" src="assets/img/hero-lineworkers.jpg" alt="Two lineworker students work from bucket trucks at the top of a utility pole" loading="lazy" style="object-position:62% 50%">
+        <img class="inset" src="assets/img/linemen-truck.jpg" alt="" loading="lazy">
+        <div class="badge"><b>60 poles</b><span>on the lineworker training field</span></div>
+      </div>
+      <div class="reveal from-right">
+        <h2 class="vh" id="pStoryTitle">Student story</h2>
+        <blockquote class="pull">I climbed my first pole in week two. By graduation I had an offer from the co-op that sponsored me.</blockquote>
+        <p class="attr"><span class="bar" aria-hidden="true"></span><span><b>Electrical Distribution Systems graduate, Class of 2025</b>Now an apprentice lineworker at a rural electric cooperative</span></p>
+        <p class="body">Still deciding between two programs? Spend a morning in both labs on a campus visit, or ask an advisor to compare them for you.</p>
+        <div class="btn-row"><a class="btn btn-signal" href="events.html?type=visit">Visit campus</a><button class="btn btn-glass" type="button" data-open="rfi">Request info</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="modal" id="progDialog" aria-labelledby="pdTitle" style="width:min(720px, calc(100vw - 32px))">
+  <div class="modal-head"><div><p class="area" id="pdArea" style="font-weight:700;color:var(--signal-ink);font-size:14px"></p><h2 id="pdTitle"></h2></div><button class="icon-btn" type="button" id="pdClose" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+  <div class="modal-body" id="pdBody"></div>
+</dialog>
+
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/programs.js"></script>
+</body>
+</html>

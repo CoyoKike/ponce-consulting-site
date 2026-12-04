@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ridge Venue | Ridgeline Technical College</title>
+<meta name="description" content="Book movie tickets, driving range bays, golf simulators, and food at The Ridge, owned by Ridgeline Technical College.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="venue" data-over data-cta="assets/img/cta-sunset.jpg">
+<a class="skip" href="#main">Skip to main content</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <img src="assets/img/venue-range.jpg" alt="" style="object-position:50% 40%">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="ph ph-caret-right" aria-hidden="true"></i><span aria-current="page">The Ridge</span></nav>
+      <h1>The Ridge</h1>
+      <p>Movies, a heated driving range, golf simulators, and a grill. Owned by Ridgeline Technical College and open to everyone.</p>
+      <div class="btn-row"><a class="btn btn-signal btn-lg" href="#book">Book now</a><a class="btn btn-glass btn-lg" href="campus-map.html?b=venue">Find The Ridge</a></div>
+    </div>
+  </section>
+
+  <!-- What's here: photo bento (dark) -->
+  <section class="section bg-ink on-dark" aria-labelledby="hereTitle">
+    <div class="wrap">
+      <div class="sec-head-row">
+        <div>
+          <h2 class="sec-title reveal" id="hereTitle">Movies, golf, and a grill <em>under one roof.</em></h2>
+          <p class="lede reveal">Students, staff, and alumni save 25% with ID. Profits fund student scholarships.</p>
+        </div>
+      </div>
+      <div class="bento" style="grid-auto-rows:280px">
+        <a class="tile t-a reveal zoom" href="#book" data-goto="movies"><img src="assets/img/venue-cinema.jpg" alt="" loading="lazy" style="object-position:50% 80%"><div class="tile-body"><div><h3>Cinema</h3><p>Two screens, first-run films, $9 tickets</p></div><span class="arrow" aria-hidden="true"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+        <a class="tile t-b reveal zoom" style="--d:1" href="#book" data-goto="range"><img src="assets/img/venue-range.jpg" alt="" loading="lazy"><div class="tile-body"><div><h3>Driving range</h3><p>24 bays, 12 heated with ball tracking</p></div><span class="arrow" aria-hidden="true"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+        <a class="tile t-c reveal zoom" style="--d:2" href="#book" data-goto="sim"><img src="assets/img/venue-sim.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div class="tile-body"><div><h3>Golf simulators</h3><p>Four private suites, 40 courses</p></div><span class="arrow" aria-hidden="true"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking widget -->
+  <section class="section bg-concrete" id="book" aria-labelledby="bookTitle">
+    <div class="wrap">
+      <h2 class="sec-title reveal" id="bookTitle" style="margin-bottom:28px">Book your <em>visit.</em></h2>
+      <div class="venue-tabs" role="tablist" aria-label="What would you like to book?">
+        <button class="venue-tab" role="tab" id="vt-movies" aria-controls="vp-movies" aria-selected="true" data-tab="movies"><i class="ph ph-film-strip" aria-hidden="true"></i>Movie tickets</button>
+        <button class="venue-tab" role="tab" id="vt-range" aria-controls="vp-range" aria-selected="false" tabindex="-1" data-tab="range"><i class="ph ph-golf" aria-hidden="true"></i>Driving range</button>
+        <button class="venue-tab" role="tab" id="vt-sim" aria-controls="vp-sim" aria-selected="false" tabindex="-1" data-tab="sim"><i class="ph ph-monitor-play" aria-hidden="true"></i>Simulators</button>
+        <button class="venue-tab" role="tab" id="vt-food" aria-controls="vp-food" aria-selected="false" tabindex="-1" data-tab="food"><i class="ph ph-hamburger" aria-hidden="true"></i>Food and drinks</button>
+      </div>
+      <div class="book-layout">
+        <div>
+          <div class="book-card" role="tabpanel" id="vp-movies" aria-labelledby="vt-movies"></div>
+          <div class="book-card" role="tabpanel" id="vp-range" aria-labelledby="vt-range" hidden></div>
+          <div class="book-card" role="tabpanel" id="vp-sim" aria-labelledby="vt-sim" hidden></div>
+          <div class="book-card" role="tabpanel" id="vp-food" aria-labelledby="vt-food" hidden></div>
+        </div>
+        <aside class="cart" aria-labelledby="cartTitle">
+          <h2 id="cartTitle"><i class="ph-fill ph-shopping-cart-simple" aria-hidden="true"></i>Your order</h2>
+          <div id="cartBody" aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="modal" id="checkoutDialog" aria-labelledby="coTitle">
+  <div class="modal-head"><h2 id="coTitle">Order held</h2><button class="icon-btn" type="button" id="coClose" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+  <div class="modal-body" id="coBody"></div>
+</dialog>
+
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/venue.js"></script>
+</body>
+</html>

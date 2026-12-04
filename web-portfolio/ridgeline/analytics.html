@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enrollment Analytics | Ridgeline Technical College</title>
+<meta name="description" content="Sample enrollment funnel dashboard: visitors by source, funnel conversion, and campaign results. Sample data.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="analytics" data-over data-nocta>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="dash-head on-dark" aria-labelledby="dashTitle">
+    <img src="assets/img/lab-cnc.jpg" alt="">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="ph ph-caret-right" aria-hidden="true"></i><span>College staff</span><i class="ph ph-caret-right" aria-hidden="true"></i><span aria-current="page">Enrollment analytics</span></nav>
+      <p class="sample-flag" style="margin-top:0"><i class="ph-bold ph-flask" aria-hidden="true"></i>Sample data</p>
+      <h1 id="dashTitle" style="margin-top:16px">Enrollment funnel analytics</h1>
+      <p>Where website visitors come from, how many request information, apply, and enroll, and which programs and campaigns convert. Ridgeline is fictional and every number on this page is invented to show the design.</p>
+      <div class="dash-filters" role="group" aria-label="Dashboard filters">
+        <div class="field"><label for="fRange">Date range</label><select id="fRange"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="180">Fall 2027 recruiting cycle</option></select></div>
+        <div class="field"><label for="fArea">Career area</label><select id="fArea"><option value="all">All career areas</option></select></div>
+        <p class="stamp" id="stamp"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-concrete" style="padding-top:28px" aria-label="Dashboard">
+    <div class="wrap">
+      <div class="dash" id="dash">
+        <div class="kpis" id="kpis"></div>
+
+        <article class="card c-7" aria-labelledby="fTitle">
+          <div class="card-head"><div><h2 id="fTitle">Enrollment funnel</h2><p class="sub">Visitors to enrolled students, with the conversion rate between each stage</p></div></div>
+          <div class="chart" id="funnel"></div>
+          <details class="tbl"><summary>View as table</summary><div id="funnelTbl"></div></details>
+        </article>
+
+        <article class="card c-5" aria-labelledby="sTitle">
+          <div class="card-head"><div><h2 id="sTitle">Visitors by source</h2><p class="sub">Website sessions by traffic source</p></div></div>
+          <div class="chart" id="sources"></div>
+          <details class="tbl"><summary>View as table</summary><div id="sourcesTbl"></div></details>
+        </article>
+
+        <article class="card c-12" aria-labelledby="tTitle">
+          <div class="card-head"><div><h2 id="tTitle">Weekly sessions by source</h2><p class="sub">Hover or tap the chart to compare sources in any week</p></div></div>
+          <div class="legend-row" id="trendLegend"></div>
+          <div class="chart" id="trend"></div>
+          <details class="tbl"><summary>View as table</summary><div id="trendTbl" class="table-wrap"></div></details>
+        </article>
+
+        <article class="card c-6" aria-labelledby="pTitle">
+          <div class="card-head"><div><h2 id="pTitle">Application rate by program</h2><p class="sub">Applications per 100 visitors to each program page</p></div></div>
+          <div class="chart" id="programs"></div>
+          <details class="tbl"><summary>View as table</summary><div id="programsTbl"></div></details>
+        </article>
+
+        <article class="card c-6" aria-labelledby="oTitle">
+          <div class="card-head"><div><h2 id="oTitle">Time on site by source</h2><p class="sub">Average engaged time per session, in minutes</p></div></div>
+          <div class="chart" id="time"></div>
+          <details class="tbl"><summary>View as table</summary><div id="timeTbl"></div></details>
+        </article>
+
+        <article class="card c-12" aria-labelledby="cTitle">
+          <div class="card-head"><div><h2 id="cTitle">Conversion by campaign</h2><p class="sub">Paid search, email, social, and IP-targeted display campaigns</p></div></div>
+          <div class="table-wrap" id="campaigns"></div>
+        </article>
+      </div>
+      <p class="fine-note">Sample data for a fictional college. On a live site these numbers would come from web analytics, the CRM, and the student information system.</p>
+    </div>
+  </section>
+</main>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events | Ridgeline Technical College</title>
+<meta name="description" content="Visit days, admissions help sessions, career fairs, and community events at Ridgeline Technical College.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="events" data-over>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero short">
+    <img src="assets/img/campus.jpg" alt="" style="object-position:50% 60%">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="ph ph-caret-right" aria-hidden="true"></i><span aria-current="page">Events</span></nav>
+      <h1>Events</h1>
+      <p>Visit days, help sessions, career fairs, and community events. RSVP in a minute and add any event to your calendar.</p>
+    </div>
+  </section>
+
+  <!-- Featured event: edge-to-edge split (dark) -->
+  <section class="bg-ink on-dark" id="ev-openhouse" aria-labelledby="featTitle" style="scroll-margin-top:90px">
+    <div class="split">
+      <div class="split-body" id="featBody"></div>
+      <div class="split-media"><img src="assets/img/lab-cnc.jpg" alt="The CNC lab with machines ready for Open House demonstrations" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- Listings -->
+  <section class="section" aria-labelledby="listTitle">
+    <div class="wrap">
+      <div class="sec-head-row">
+        <div>
+          <h2 class="sec-title reveal" id="listTitle">Upcoming <em>events.</em></h2>
+          <p class="lede reveal">RSVP in a minute. Every event downloads straight to your calendar.</p>
+        </div>
+        <button class="btn btn-outline" type="button" id="subscribe"><i class="ph ph-calendar-plus" aria-hidden="true"></i>Download all (.ics)</button>
+      </div>
+      <div class="chips" id="evFilter" role="group" aria-label="Filter events by type" style="margin-bottom:28px"></div>
+      <p class="vh" id="evCount" aria-live="polite"></p>
+      <div class="evt-grid" id="evGrid"></div>
+      <div class="empty" id="evEmpty" hidden><i class="ph ph-calendar-x" aria-hidden="true"></i><h3>No events of this type right now</h3><p>Check back soon, or book a weekday tour below.</p></div>
+    </div>
+  </section>
+
+  <!-- Weekday tours: photo split -->
+  <section class="bg-concrete" aria-labelledby="tourTitle">
+    <div class="split rev">
+      <div class="split-media"><img src="assets/img/aviation.jpg" alt="A student inspects the underside of an aircraft wing in the Aviation Hangar" loading="lazy" style="object-position:40% 60%"></div>
+      <div class="split-body">
+        <h2 class="sec-title reveal" id="tourTitle">Or come any <em>weekday.</em></h2>
+        <p class="lede reveal" style="margin-top:18px">Campus tours leave the Welcome Center at 10:00 AM and 2:00 PM, Monday to Friday. Each tour stops in the labs for your program.</p>
+        <div class="btn-row reveal" style="margin-top:32px"><button class="btn btn-signal btn-lg" type="button" data-rsvp="tour">Book a weekday tour</button><a class="btn btn-outline btn-lg" href="campus-map.html?b=welcome">Find the Welcome Center</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="modal" id="rsvpDialog" aria-labelledby="rsvpTitle">
+  <div class="modal-head"><div><p id="rsvpWhen" style="font-weight:700;color:var(--signal-ink);font-size:14.5px"></p><h2 id="rsvpTitle">RSVP</h2></div><button class="icon-btn" type="button" id="rsvpClose" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+  <div class="modal-body" id="rsvpBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status"><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span></span></div>
+
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/events.js"></script>
+</body>
+</html>
