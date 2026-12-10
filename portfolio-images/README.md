@@ -18,3 +18,7 @@ raices.png, tandem_home.png, site_resourcemap_crop.png, tolliver_live.jpg, tolli
 
 ## AI
 ha_app.jpg (Health Assistant, video ponceconsulting.org/demos/health-assistant), voice_v12.jpg, voice_v24.jpg (Voice Scheduling Agent, video ponceconsulting.org/demos/voice-agent)
+
+## Reports (added 12/10/2026)
+- reports/Enrique-Ponce-Sample-Evaluation-Report-Home-Care-Digital-Transformation.pdf - 12-page sample evaluation report (home visits, digital forms, HIPAA, case closures and assessments, journal-note review with local Qwen models, post-discharge follow-up), with Boston neighborhood maps. Org names withheld, figures illustrative. Use for any bid asking for a sample or writing sample report.
+- reports/sample_eval_report_build.py - source (HTML/SVG -> PDF via Playwright).
