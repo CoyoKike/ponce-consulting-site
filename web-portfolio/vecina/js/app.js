@@ -163,8 +163,7 @@
     $('.brand').setAttribute('aria-label', t('brandHome'));
     // the accessibility statement is written in English and Spanish only: mark it English for the other languages
     const own = l === 'en' || l === 'es';
-    $('#access').lang = own ? l : 'en';
-    $('#stmtNote').textContent = own ? '' : t('stmtNote'); $('#stmtNote').lang = l;
+    if ($('#access')) { $('#access').lang = own ? l : 'en'; $('#stmtNote').textContent = own ? '' : t('stmtNote'); $('#stmtNote').lang = l; }
     try { localStorage.setItem('vecina-lang', l); } catch (e) { /* private mode */ }
     buildFilters(); buildLegend(); buildStatement(); buildTypeSelect(); buildNeeds();
     renderList(false);
@@ -541,6 +540,7 @@
 
   /* ---------- accessibility statement ---------- */
   function buildStatement() {
+    if (!$('#scores')) return;
     $('#scores').innerHTML = t('scores').map(([n, s]) => `<div class="ledger__item" role="listitem"><b>${n}</b><span>${s}</span></div>`).join('');
     const FI = {
       key: '<rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 11h1M11 11h1M15 11h2M8 14h8"/>',

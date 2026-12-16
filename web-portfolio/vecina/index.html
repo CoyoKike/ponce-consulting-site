@@ -12,9 +12,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vecina · Find help near you in Boston</title>
-<meta name="description" content="Vecina is a concept community resource map for Boston: food, health care, housing, community programs, legal help and jobs, built to meet WCAG 2.1 Level AA.">
+<meta name="description" content="Vecina is a concept community resource map for Boston: food, health care, housing, community programs, legal help and jobs, in six languages.">
 <meta property="og:title" content="Vecina · Find help near you in Boston">
-<meta property="og:description" content="A community resource map built to meet WCAG 2.1 Level AA.">
+<meta property="og:description" content="A community resource map for Boston, in six languages.">
 <meta property="og:image" content="https://ponceconsulting.org/web-portfolio/_img/vecina.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,11 +23,11 @@
 <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="assets/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/a11y.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#results" data-i18n="skipResults">Skip to the results list</a>
-<a class="skip" href="#access" data-i18n="skipAccess">Skip to the accessibility statement</a>
 
 <header class="top">
   <div class="wrap top__bar">
@@ -39,7 +39,6 @@
       <ul class="nav">
         <li><a href="#finder" data-i18n="navFind">Find help</a></li>
         <li><a href="about.html" data-i18n="navAbout">About us</a></li>
-        <li><a href="#access" data-i18n="navAccess">Accessibility</a></li>
         <li><button type="button" class="btn btn--ghost" id="suggestOpen" data-i18n="navSuggest">Suggest a listing</button></li>
       </ul>
     </nav>
@@ -140,35 +139,6 @@
     </div>
   </section>
 
-  <section class="access" id="access" aria-labelledby="accessTitle">
-    <div class="access__mark" aria-hidden="true" data-px="-0.25">AA</div>
-    <div class="wrap">
-      <p class="stmtnote" id="stmtNote"></p>
-      <div class="access__grid">
-        <div class="access__intro">
-          <p class="eyebrow eyebrow--light" data-i18n="accessEyebrow">Accessibility statement</p>
-          <h2 id="accessTitle"><span data-i18n="accessTitleA">Built to meet</span> <em>WCAG 2.1 AA.</em></h2>
-          <p class="access__lede" data-i18n="accessLede">Vecina is designed and tested to meet the Web Content Accessibility Guidelines 2.1, Level AA, the standard named in the ADA Title II web rule and Section 508.</p>
-          <div class="deckctl">
-            <button type="button" class="iconbtn iconbtn--dark" id="deckPrev" aria-controls="checks" aria-label="Previous card" data-i18n-label="prev"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <p class="deckctl__n" id="deckCount" aria-live="polite"></p>
-            <button type="button" class="iconbtn iconbtn--dark" id="deckNext" aria-controls="checks" aria-label="Next card" data-i18n-label="next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-        </div>
-        <div class="deck is-dealing" id="deck">
-          <h3 id="howTitle" class="sr-only" data-i18n="howTitle">What that means for you</h3>
-          <ol class="deck__cards" id="checks" aria-labelledby="howTitle"></ol>
-        </div>
-      </div>
-
-      <div class="scores ledger" id="scores" role="list"></div>
-
-      <details class="howtest">
-        <summary><span data-i18n="testTitle">How we tested it</span></summary>
-        <ul class="tested" id="tested"></ul>
-      </details>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">
@@ -221,8 +191,8 @@
 <script src="assets/maplibre/leaflet-maplibre-gl.js"></script>
 <script src="js/data.js"></script>
 <script src="js/i18n-extra.js"></script>
-<script src="js/deck.js"></script>
 <script src="js/app.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/a11y.js"></script>
 </body>
 </html>
