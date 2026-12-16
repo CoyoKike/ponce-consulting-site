@@ -507,8 +507,10 @@
   .vtile video { display:block; width:100%; height:100%; object-fit:cover; }
   .vtile.main { width:min(62vw,940px); left:50%; top:0; z-index:3; }
   .vtile.side { width:min(31vw,470px); z-index:2; }
-  .vtile.left  { left:-3vw; top:22%; }
-  .vtile.right { right:-3vw; top:14%; }
+  .vtile.left  { left:-3vw; top:-6%; }
+  .vtile.left.low { top:50%; }
+  .vtile.right { right:-3vw; top:-6%; }
+  .vtile.right.low { top:50%; }
   .vtile.side .vframe { filter:brightness(.62) saturate(.85); transition:filter .4s; }
   .vtile.side:hover .vframe { filter:none; }
   .vtile figcaption { margin-top:14px; display:grid; gap:4px; text-shadow:0 2px 18px rgba(0,0,0,.7); }
@@ -1695,7 +1697,7 @@ frame();
     <div class="v-head">
       <span class="block text-xs uppercase tracking-[0.3em] opacity-60">Videos</span>
       <div class="stat-num text-[clamp(48px,8vw,120px)] mt-3">In motion</div>
-      <h2 class="font-serif text-[clamp(30px,4.4vw,56px)] leading-none mt-2">Three short videos of the work</h2>
+      <h2 class="font-serif text-[clamp(30px,4.4vw,56px)] leading-none mt-2">Five short videos of the work</h2>
     </div>
     <!-- three tiles, arranged like the Servanza hero: one big in the centre, two angled at the edges.
          Scrolling straightens the centre one and spreads the side ones apart at their own speeds. -->
@@ -1705,10 +1707,20 @@ frame();
           <span class="vplay"><i></i><span>Play</span><span class="len">1:19</span></span></div>
         <figcaption><b>AI intake</b><span>From a conversation to a case record a person approves.</span></figcaption>
       </figure>
-      <figure class="vtile side right" data-depth="0.6" data-ry="-22">
+      <figure class="vtile side right" data-depth="0.35" data-ry="-22">
         <div class="vframe"><video src="media/daily-briefing-sample.mp4" poster="media/daily-briefing-poster.jpg" preload="none" playsinline></video>
           <span class="vplay"><i></i><span>Play</span><span class="len">0:59</span></span></div>
         <figcaption><b>Daily briefing</b><span>A short morning video of what changed overnight, built from your numbers.</span></figcaption>
+      </figure>
+      <figure class="vtile side left low" data-depth="0.5" data-ry="22">
+        <div class="vframe"><video src="demos/health-assistant/health-assistant-demo.mp4" poster="media/health-assistant-poster.jpg" preload="none" playsinline></video>
+          <span class="vplay"><i></i><span>Play</span><span class="len">1:23</span></span></div>
+        <figcaption><b>Health assistant</b><span>Plain answers from trusted public health pages, with sources, in the language you ask in.</span></figcaption>
+      </figure>
+      <figure class="vtile side right low" data-depth="0.5" data-ry="-22">
+        <div class="vframe"><video src="demos/voice-agent/voice-agent.mp4" poster="media/voice-agent-poster.jpg" preload="none" playsinline></video>
+          <span class="vplay"><i></i><span>Play</span><span class="len">0:34</span></span></div>
+        <figcaption><b>Voice agent</b><span>Answers the phone, finds the client, checks staff calendars and books the visit.</span></figcaption>
       </figure>
       <figure class="vtile main" data-depth="1">
         <div class="vframe"><video src="media/selected-work.mp4" poster="media/selected-work-poster.jpg" preload="none" playsinline></video>
@@ -4026,8 +4038,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth >= 768
   const ES = {
     'Systems & Automation':'Sistemas y automatización',
     // videos section
-    'Videos':'Videos', 'In motion':'En movimiento', 'Three short videos of the work':'Tres videos cortos del trabajo',
-    'Selected work':'Trabajo seleccionado', 'Systems, data and AI for health and human services.':'Sistemas, datos e IA para salud y servicios humanos.',
+    'Videos':'Videos', 'In motion':'En movimiento', 'Five short videos of the work':'Cinco videos cortos del trabajo',
+    'Selected work':'Trabajo seleccionado', 'Health assistant':'Asistente de salud', 'Voice agent':'Agente de voz', 'Answers the phone, finds the client, checks staff calendars and books the visit.':'Contesta el teléfono, encuentra al cliente, revisa los calendarios del personal y agenda la visita.', 'Plain answers from trusted public health pages, with sources, in the language you ask in.':'Respuestas claras de páginas confiables de salud pública, con fuentes, en el idioma en que preguntes.', 'Systems, data and AI for health and human services.':'Sistemas, datos e IA para salud y servicios humanos.',
     'AI intake':'Admisión con IA', 'From a conversation to a case record a person approves.':'De una conversación a un expediente que una persona aprueba.',
     'Daily briefing':'Resumen diario', 'A short morning video of what changed overnight, built from your numbers.':'Un video corto cada mañana con lo que cambió durante la noche, hecho con tus números.',
     'Play':'Reproducir',
@@ -4295,7 +4307,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth >= 768
   const stopAll = () => tiles.forEach(t => { const v = t.querySelector('video'); v.pause(); v.controls = false; t.classList.remove('playing'); });
   // phones: a plain sideways carousel. Each video sits in a row, the neighbours peek in, slide to move; tap plays.
   if (phone) {
-    const order = [wrap.querySelector('.vtile.left'), main, wrap.querySelector('.vtile.right')];
+    const order = [...wrap.querySelectorAll('.vtile.left'), main, ...wrap.querySelectorAll('.vtile.right')];
     order.forEach(t => wrap.appendChild(t));
     requestAnimationFrame(() => { wrap.scrollLeft = main.offsetLeft - (wrap.clientWidth - main.offsetWidth) / 2; });
     tiles.forEach(t => t.addEventListener('click', () => {
