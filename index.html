@@ -183,7 +183,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .svc{display:grid;grid-template-columns:112px 1fr;grid-template-rows:auto 1fr;column-gap:14px;padding:12px 14px}
   .svc .vis{grid-row:1/3;margin:0;align-self:center}
   .svc h3{font-size:15px;margin:2px 0 4px;align-self:end}
-  .svc p{font-size:13px;line-height:1.45}
+  .svc p{font-size:13px;line-height:1.45;display:none}
+  .svc.open p{display:block;padding-right:22px}
+  .svc{cursor:pointer;grid-template-columns:84px 1fr;grid-template-rows:auto auto;align-content:center;min-height:76px}
+  .svc:not(.open) h3{grid-row:1/3}
+  .svc h3{align-self:center;margin:0;padding-right:22px}
+  .svc.open h3{margin-bottom:4px}
+  .svc::after{content:'+';position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 20px/1 var(--disp);color:var(--rust)}
+  .svc.open::after{content:'\2212'}
+  .svc .vis{grid-row:1/3}
   .grid{gap:12px}
   .hero-in{padding-top:130px;padding-bottom:64px}
   h1 .a{font-size:15vw}
@@ -529,6 +537,9 @@ html,body{overflow-x:clip}
   document.getElementById('openWork2').addEventListener('click', open);
   document.getElementById('closeWork').addEventListener('click', () => { B.querySelectorAll('video').forEach(v => v.pause()); swap(B, A); top(); });
 })();
+</script>
+<script>
+document.querySelectorAll('.svc').forEach(c => c.addEventListener('click', () => { if (matchMedia('(max-width:700px)').matches) c.classList.toggle('open'); }));
 </script>
 </body>
 </html>
